@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Политика конфиденциальности — Winter, тату-студия в Омске</title>
+<meta name="description" content="Как тату-студия Winter обрабатывает и защищает персональные данные посетителей сайта wintertattoo.ru: какие данные собираем, зачем, сколько храним и как отозвать согласие.">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta name="theme-color" content="#0E1B20">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#E9F0F2;
+    --paper-2:#DCE7EA;
+    --ink:#0E1B20;
+    --deep:#16323A;
+    --mid:#4C6971;
+    --accent:#D9683A;
+    --line:rgba(14,27,32,.18);
+    --display:"Oswald","TT First",Arial,sans-serif;
+    --body:"Inter",Arial,sans-serif;
+    --mono:"JetBrains Mono",Consolas,monospace;
+    --gutter:clamp(16px,4vw,56px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  /* Выделение: спокойная плашка без свечения */
+  ::selection{background:rgba(217,104,58,.28);color:var(--ink);text-shadow:none}
+  ::-moz-selection{background:rgba(217,104,58,.28);color:var(--ink);text-shadow:none}
+
+  .phead{border-bottom:1px solid var(--line)}
+  .phead__in{max-width:1320px;margin:0 auto;padding:0 var(--gutter);height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .plogo{font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+  .pback{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mid);border-bottom:1px solid transparent;padding-bottom:2px;transition:.2s}
+  .pback:hover{color:var(--ink);border-color:var(--ink)}
+
+  .pmain{max-width:1320px;margin:0 auto;padding:clamp(48px,8vw,110px) var(--gutter) clamp(48px,7vw,96px)}
+  .pmicro{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mid);margin-bottom:20px}
+  h1{font-family:var(--display);font-weight:500;text-transform:uppercase;line-height:.94;font-size:clamp(38px,6.4vw,88px);overflow-wrap:break-word;hyphens:auto;margin-bottom:26px}
+  .plead{max-width:62ch;font-size:17px;line-height:1.6;color:var(--deep);margin-bottom:18px}
+  .pmeta{display:flex;flex-wrap:wrap;gap:10px 28px;padding-top:20px;border-top:1px solid var(--line);margin-top:28px;margin-bottom:clamp(34px,5vw,56px);font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mid)}
+
+  .pcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,780px) minmax(0,1fr);gap:0}
+  .ptext{grid-column:2}
+  .psec{padding:26px 0;border-top:1px solid var(--line)}
+  .psec:last-child{border-bottom:1px solid var(--line)}
+  .psec h2{display:grid;grid-template-columns:44px 1fr;gap:14px;font-family:var(--display);font-size:clamp(21px,2.4vw,28px);font-weight:500;text-transform:uppercase;line-height:1.1;margin-bottom:14px;letter-spacing:.01em}
+  .psec h2 span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--mid);padding-top:8px}
+  .psec p, .psec li{font-size:15px;line-height:1.7;color:#1B2E34;max-width:70ch}
+  .psec p + p{margin-top:10px}
+  .psec ul{margin:10px 0 0 18px}
+  .psec li{margin:4px 0}
+  .psec b{font-weight:500;color:var(--ink)}
+  .psec a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+  .psec a:hover{color:var(--accent)}
+  .pnote{margin-top:16px;padding:14px 16px;border-left:2px solid var(--accent);background:rgba(217,104,58,.06);font-size:13.5px;line-height:1.55;color:var(--deep)}
+
+  .pfoot{border-top:1px solid var(--line);margin-top:20px}
+  .pfoot__in{max-width:1320px;margin:0 auto;padding:26px var(--gutter);display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mid)}
+  .pfoot a:hover{color:var(--ink)}
+
+  @media(max-width:900px){
+    .pcols{grid-template-columns:1fr}
+    .ptext{grid-column:1}
+    .phead__in{height:66px}
+  }
+
+  .ptrans{position:fixed;inset:0;z-index:290;display:flex;pointer-events:none;visibility:hidden}
+  .ptrans.is-busy{pointer-events:auto}
+  .ptrans__door{flex:1 1 50%;background:#0E1B20}
+  .ptrans__door--l{transform-origin:left center;border-right:1px solid rgba(233,240,242,.08);transform:translateX(-101%)}
+  .ptrans__door--r{transform-origin:right center;border-left:1px solid rgba(233,240,242,.08);transform:translateX(101%)}
+  .ptrans__logo{position:absolute;inset:0;display:grid;place-items:center;font-family:"Oswald",Arial,sans-serif;font-size:clamp(28px,5vw,72px);letter-spacing:.34em;text-transform:uppercase;color:#E9F0F2;opacity:0}
+  .ptrans.is-enter{visibility:visible}
+  .ptrans.is-enter .ptrans__door--l{animation:doorInL .55s cubic-bezier(.76,0,.24,1) forwards}
+  .ptrans.is-enter .ptrans__door--r{animation:doorInR .55s cubic-bezier(.76,0,.24,1) forwards}
+  .ptrans.is-enter .ptrans__logo{animation:ptransLogo .35s ease .1s forwards}
+  .ptrans.is-leave{visibility:visible}
+  .ptrans.is-leave .ptrans__door--l{transform:translateX(0);animation:doorOutL .72s cubic-bezier(.76,0,.24,1) .05s forwards}
+  .ptrans.is-leave .ptrans__door--r{transform:translateX(0);animation:doorOutR .72s cubic-bezier(.76,0,.24,1) .05s forwards}
+  .ptrans.is-leave .ptrans__logo{opacity:.92;animation:ptransLogoOut .3s ease forwards}
+  @keyframes doorInL{from{transform:translateX(-101%)}to{transform:translateX(0)}}
+  @keyframes doorInR{from{transform:translateX(101%)}to{transform:translateX(0)}}
+  @keyframes doorOutL{from{transform:translateX(0)}to{transform:translateX(-101%)}}
+  @keyframes doorOutR{from{transform:translateX(0)}to{transform:translateX(101%)}}
+  @keyframes ptransLogo{from{opacity:0;transform:translateY(8px)}to{opacity:.92;transform:none}}
+  @keyframes ptransLogoOut{from{opacity:.92}to{opacity:0}}
+  @media(prefers-reduced-motion:reduce){.ptrans{display:none!important}}
+</style>
+</head>
+<body>
+<div class="ptrans" id="ptrans" aria-hidden="true"><div class="ptrans__door ptrans__door--l"></div><div class="ptrans__door ptrans__door--r"></div><div class="ptrans__logo">Winter</div></div>
+
+<header class="phead">
+  <div class="phead__in">
+    <a class="plogo" href="preview.html">Winter</a>
+    <a class="pback" href="preview.html">← На главную</a>
+  </div>
+</header>
+
+<main class="pmain">
+  <div class="pmicro">Документ · 152-ФЗ</div>
+  <h1>Политика<br>конфиденциальности</h1>
+  <p class="plead">Настоящая Политика объясняет, какие персональные данные собирает тату-студия Winter, зачем они нужны, кому передаются, сколько хранятся и как вы можете отозвать согласие или удалить свои данные.</p>
+  <div class="pmeta">
+    <span>Редакция от 13 декабря 2026 года</span>
+    <span>г. Омск</span>
+    <span>wintertattoo.ru</span>
+  </div>
+
+  <div class="pcols">
+    <div class="ptext">
+
+      <section class="psec">
+        <h2><span>01</span>Общие положения</h2>
+        <p>Политика определяет порядок обработки персональных данных посетителей сайта <b>wintertattoo.ru</b> (далее — Сайт) и составлена в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных».</p>
+        <p>Оператор персональных данных: <b>индивидуальный предприниматель Антоненко Илья Васильевич</b>, ОГРНИП 323554300034627, ИНН 550313580517, адрес: г. Омск, ул. Ленина, 47 (далее — Оператор).</p>
+        <p>Отправляя данные через формы на Сайте, звоня или написав Оператору, вы подтверждаете, что ознакомились с Политикой и согласны с указанными в ней условиями. Если вы не согласны — пожалуйста, не отправляйте данные.</p>
+      </section>
+
+      <section class="psec">
+        <h2><span>02</span>Термины</h2>
+        <p><b>Персональные данные</b> — любая информация, относящаяся к прямо или косвенно определённому физическому лицу.</p>
+        <p><b>Обработка</b> — любые действия с персональными данными: сбор, запись, хранение, уточнение, использование, передача, обезличивание, блокирование, удаление, уничтожение.</p>
+        <p><b>Пользователь</b> — посетитель Сайта, отправивший данные через формы или связавшийся с Оператором.</p>
+      </section>
+
+      <section class="psec">
+        <h2><span>03</span>Какие данные мы обрабатываем</h2>
+        <p>Оператор обрабатывает только те данные, которые вы сообщаете сами, и минимальный набор технических сведений:</p>
+        <ul>
+          <li>имя;</li>
+          <li>номер телефона;</li>
+          <li>предпочтительный способ связи (звонок, Telegram, WhatsApp, ВКонтакте);</li>
+          <li>текст сообщения: идея, место, размер, референс — если вы его указали;</li>
+          <li>технические данные: IP-адрес, cookie, сведения о браузере, устройстве и посещённых страницах, источник перехода.</li>
+        </ul>
+        <p>Оператор не обрабатывает биометрические данные и специальные категории персональных данных. Пожалуйста, не указывайте в формах сведения о состоянии здоровья и другие чувствительные данные.</p>
+      </section>
+
+      <section class="psec">
+        <h2><span>04</span>Зачем нужны данные</h2>
+        <ul>
+          <li>связаться по заявке, ответить на вопрос, подобрать мастера и назвать стоимость;</li>
+          <li>записать на консультацию или сеанс и оказать услугу;</li>
+          <li>вести переписку и напоминать о записи;</li>
+          <li>улучшать Сайт и качество услуг на основе обезличенной статистики;</li>
+          <li>сообщать об услугах и акциях — только при отдельном согласии.</li>
+        </ul>
+      </section>
+
+      <section class="psec">
+        <h2><span>05</span>Правовые основания</h2>
+        <ul>
+          <li>ваше согласие на обработку персональных данных (п. 1 ч. 1 ст. 6 152-ФЗ);</li>
+          <li>необходимость исполнения договора, стороной которого вы являетесь (п. 5 ч. 1 ст. 6 152-ФЗ);</li>
+          <li>законные интересы Оператора в части обезличенной аналитики работы Сайта.</li>
+        </ul>
+      </section>
+
+      <section class="psec">
+        <h2><span>06</span>Как мы обрабатываем и храним</h2>
+        <p>Обработка ведётся как автоматизированным, так и неавтоматизированным способом. Данные хранятся на серверах, расположенных на территории Российской Федерации, с ограничением доступа сотрудников.</p>
+        <p>Сроки хранения:</p>
+        <ul>
+          <li>заявки и переписка — до достижения цели обработки, но не более 12 месяцев с последнего обращения;</li>
+          <li>документы, связанные с оказанием услуг и расчётами, — в сроки, установленные законодательством;</li>
+          <li>технические журналы и аналитика — не более 26 месяцев.</li>
+        </ul>
+        <p>При достижении цели, отзыве согласия или истечении срока данные удаляются или обезличиваются в срок, не превышающий 30 дней, если иное не требуется законом.</p>
+      </section>
+
+      <section class="psec">
+        <h2><span>07</span>Кому передаём данные</h2>
+        <p>Оператор не продаёт персональные данные и не передаёт их для сторонней рекламы. Данные могут передаваться только в объёме, необходимом для работы Сайта и оказания услуг:</p>
+        <ul>
+          <li>провайдеру хостинга и платформы Сайта;</li>
+          <li>сервисам веб-аналитики — в обезличенном виде;</li>
+          <li>сервисам связи и мессенджерам, через которые вы предпочли общаться;</li>
+          <li>государственным органам — по мотивированному запросу в случаях, предусмотренных законом.</li>
+        </ul>
+      </section>
+
+      <section class="psec">
+        <h2><span>08</span>Cookie и аналитика</h2>
+        <p>Сайт использует cookie и системы веб-аналитики, чтобы понимать, какие страницы полезны, и улучшать их. Эти данные используются в обезличенном виде и не позволяют идентифицировать вас без дополнительной информации.</p>
+        <p>Вы можете отключить cookie в настройках браузера. В этом случае часть функций Сайта может работать некорректно.</p>
+      </section>
+
+      <section class="psec">
+        <h2><span>09</span>Ваши права</h2>
+        <ul>
+          <li>получить информацию об обработке своих персональных данных;</li>
+          <li>требовать уточнения, блокирования или уничтожения данных, если они неполны, устарели или обрабатываются неправомерно;</li>
+          <li>отозвать согласие на обработку в любой момент;</li>
+          <li>обжаловать действия Оператора в Роскомнадзоре или в суде.</li>
+        </ul>
+        <p>Запрос направляется на <a href="mailto:augustwwwinter@gmail.com">augustwwwinter@gmail.com</a> с указанием имени, телефона и сути обращения. Оператор отвечает в срок, не превышающий 10 рабочих дней с даты получения запроса.</p>
+        <div class="pnote">Отзыв согласия не влияет на обработку, которая уже проведена на законных основаниях, и на данные, которые Оператор обязан хранить по закону.</div>
+      </section>
+
+      <section class="psec">
+        <h2><span>10</span>Как мы защищаем данные</h2>
+        <p>Доступ к данным имеют только сотрудники, которым он нужен для работы. Сайт работает по защищённому протоколу HTTPS, доступ к административным разделам защищён паролями, выполняются резервное копирование и ограничение прав доступа.</p>
+      </section>
+
+      <section class="psec">
+        <h2><span>11</span>Изменения политики</h2>
+        <p>Оператор может обновлять Политику. Новая редакция публикуется на этой странице и действует с момента публикации. Дата редакции указана в начале документа.</p>
+      </section>
+
+      <section class="psec">
+        <h2><span>12</span>Контакты</h2>
+        <p>ИП Антоненко Илья Васильевич<br>
+        ОГРНИП 323554300034627 · ИНН 550313580517<br>
+        г. Омск, ул. Ленина, 47 · ежедневно 11:00–23:00</p>
+        <p>Телефон: <a href="tel:+79959991607">+7 995 999-16-07</a><br>
+        E-mail: <a href="mailto:augustwwwinter@gmail.com">augustwwwinter@gmail.com</a></p>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<footer class="pfoot">
+  <div class="pfoot__in">
+    <span>© 2026 Winter tattoo studio · Омск</span>
+    <a href="preview.html">← Вернуться на сайт</a>
+  </div>
+</footer>
+
+
+
+
+<script>
+(function(){
+  const reduce = (() => { try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } })();
+  const ptrans = document.getElementById('ptrans');
+  let transBusy = false;
+  let doorTimer = 0;
+  let doorWatch = 0;
+  const stopDoorTimers = () => {
+    clearTimeout(doorTimer);
+    clearTimeout(doorWatch);
+    doorTimer = 0;
+    doorWatch = 0;
+  };
+  const resetDoors = () => {
+    stopDoorTimers();
+    if (!ptrans) return;
+    ptrans.classList.remove('is-enter','is-leave','is-busy');
+    ptrans.style.visibility = 'hidden';
+    transBusy = false;
+  };
+  const hideDoors = () => {
+    if (!ptrans || reduce) return;
+    stopDoorTimers();
+    ptrans.classList.remove('is-enter','is-busy');
+    ptrans.classList.add('is-leave');
+    doorWatch = setTimeout(() => {
+      ptrans.classList.remove('is-leave');
+      ptrans.style.visibility = 'hidden';
+      transBusy = false;
+      doorWatch = 0;
+    }, 820);
+  };
+  const closeDoors = (after) => {
+    if (reduce || !ptrans || transBusy) {
+      if (transBusy) resetDoors();
+      after();
+      return;
+    }
+    transBusy = true;
+    stopDoorTimers();
+    ptrans.style.visibility = 'visible';
+    ptrans.classList.remove('is-leave');
+    ptrans.classList.add('is-enter','is-busy');
+    doorWatch = setTimeout(resetDoors, 1800); // watchdog: шторка не может зависнуть
+    doorTimer = setTimeout(() => {
+      try { after(); } catch (err) { resetDoors(); console.error(err); }
+      finally { clearTimeout(doorWatch); }
+      transBusy = false;
+    }, 540);
+  };
+  if (ptrans && !reduce) { ptrans.classList.add('is-leave'); setTimeout(hideDoors, 40); }
+  window.addEventListener('pageshow', (e) => {
+    document.querySelectorAll('[data-trans-handled]').forEach(el => { delete el.dataset.transHandled; });
+    if (e.persisted) resetDoors();
+  });
+  window.addEventListener('pagehide', resetDoors);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) resetDoors(); });
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || a.hasAttribute('data-no-transition') || a.dataset.transHandled==='1') return;
+    const href = a.getAttribute('href') || '';
+    if (!href || href.startsWith('#') || href.startsWith('javascript:')) return;
+    e.preventDefault();
+    a.dataset.transHandled='1';
+    closeDoors(() => {
+      const target = a.target || '_self';
+      if (target === '_blank') { window.open(href, '_blank', 'noopener'); hideDoors(); return; }
+      if (href.startsWith('mailto:') || href.startsWith('tel:')) { window.location.href = href; setTimeout(hideDoors, 250); return; }
+      window.location.href = href;
+    });
+  }, true);
+})();
+</script>
+</body>
+</html>
