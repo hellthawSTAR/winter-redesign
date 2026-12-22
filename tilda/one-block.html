@@ -20,7 +20,7 @@
 .tilda-bleed{width:100%;max-width:100%;position:relative}
 
 
-  :root{
+  .tilda-bleed{
     --paper:#E9F0F2;
     --paper-2:#DCE7EA;
     --ink:#0E1B20;
@@ -38,7 +38,7 @@
   }
   .tilda-bleed,.tilda-bleed *{box-sizing:border-box;margin:0;padding:0}
   .tilda-bleed{overflow-x:clip}
-  html.is-smooth{scroll-behavior:auto}
+  .tilda-bleed.is-smooth{scroll-behavior:auto}
   .tilda-bleed{
     background:var(--paper);color:var(--ink);
     font-family:var(--body);font-size:16px;line-height:1.6;
@@ -192,16 +192,16 @@
   .burger i:nth-child(1){top:16px}
   .burger i:nth-child(2){top:22px}
   .burger i:nth-child(3){top:28px}
-  body.menu-open .burger i:nth-child(1){top:22px;transform:rotate(45deg)}
-  body.menu-open .burger i:nth-child(2){opacity:0}
-  body.menu-open .burger i:nth-child(3){top:22px;transform:rotate(-45deg)}
+  body.menu-open .tilda-bleed .burger i:nth-child(1){top:22px;transform:rotate(45deg)}
+  body.menu-open .tilda-bleed .burger i:nth-child(2){opacity:0}
+  body.menu-open .tilda-bleed .burger i:nth-child(3){top:22px;transform:rotate(-45deg)}
   .mnav{
     position:fixed;inset:0;z-index:75;background:var(--paper);
     padding:100px var(--gutter) 40px;display:flex;flex-direction:column;
     opacity:0;visibility:hidden;transition:.25s ease;
     overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
   }
-  body.menu-open .mnav{opacity:1;visibility:visible}
+  body.menu-open .tilda-bleed .mnav{opacity:1;visibility:visible}
   .mnav a{font-family:var(--display);font-size:clamp(30px,8vw,46px);text-transform:uppercase;line-height:1.15;border-bottom:1px solid var(--line);padding:12px 0}
   .mnav .btn{margin-top:28px}
   @media(min-width:901px){.mnav{display:none}}
@@ -745,8 +745,8 @@
   a,button{transition:color .25s ease,opacity .25s ease,border-color .25s ease,background-color .25s ease,transform .25s ease}
   a:active,button:active{opacity:.72}
   /* небольшой переход при клике по ссылкам */
-  a{transition:color .25s ease,opacity .25s ease,border-color .25s ease,background-color .25s ease}
-  a:active{opacity:.72}
+  .tilda-bleed a{transition:color .25s ease,opacity .25s ease,border-color .25s ease,background-color .25s ease}
+  .tilda-bleed a:active{opacity:.72}
   .progress.is-jump i{box-shadow:0 0 12px rgba(217,104,58,.9)}
 
 
@@ -919,7 +919,7 @@
 
   /* ============ REDUCED MOTION ============ */
   @media (prefers-reduced-motion: reduce){
-    *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+    .tilda-bleed,.tilda-bleed *,.tilda-bleed *::before,.tilda-bleed *::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
     .rv{opacity:1;transform:none}
     .marquee__track,.drift__track{animation:none}
     .cta__ghost{display:none}
@@ -979,7 +979,7 @@
     .footer__top > :last-child{grid-column:auto}
   }
   @media(max-width:640px){
-    :root{--pad:56px;--gutter:18px}
+    .tilda-bleed{--pad:56px;--gutter:18px}
     .mobar{display:flex}
     body{padding-bottom:70px}
     .shead{grid-template-columns:1fr;gap:10px}
@@ -1007,7 +1007,7 @@
     .lb__prev{left:16px}
     .lb__next{right:16px}
     .lb__num{bottom:32px}
-    .lb__origin{top:auto;right:16px;bottom:18px;height:44px;padding:0 12px}
+    .lb__origin{top:24px;left:16px;right:auto;bottom:auto;height:44px;padding:0 12px}
     .cta__ghost{font-size:150px}
     .footer__bottom{flex-direction:column;align-items:flex-start;gap:8px}
   }
@@ -1741,6 +1741,9 @@
   const maxY = () => Math.max(0, root.scrollHeight - window.innerHeight);
   const prefersReduce = () => mm('(prefers-reduced-motion: reduce)');
 
+  /* во время перехода между страницами фон не должен прокручиваться под дверями */
+  const transitionActive = () => !!(transBusy || (ptrans && (ptrans.classList.contains('is-enter') || ptrans.classList.contains('is-busy'))));
+
   /* Один lerp-цикл только во время движения: плавность Espada без постоянного rAF.
      Touch и ctrl+wheel остаются нативными. */
   const createSmooth = () => {
@@ -1755,7 +1758,7 @@
 
     const clamp = (y) => Math.min(maxY(), Math.max(0, y));
     const emit = () => subs.forEach(fn => fn(cur));
-    const set = (y) => { last = y; cur = y; root.scrollTop = y; };
+    const set = (y) => { last = y; cur = y; window.scrollTo({top:y,behavior:'instant'}); };
 
     const tickFrame = (now) => {
       raf = 0;
@@ -1782,6 +1785,7 @@
     window.addEventListener('wheel', (e) => {
       if (e.defaultPrevented || e.ctrlKey || e.metaKey) return;
       if (document.body && (document.body.classList.contains('menu-open') || document.body.classList.contains('lb-open'))) return;
+      if (transitionActive()) return;
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
       if (e.target && e.target.closest && e.target.closest('textarea,[data-native-scroll], .t-popup, iframe, video')) return;
       e.preventDefault();
@@ -1797,6 +1801,7 @@
     window.addEventListener('keydown', (e) => {
       if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
       if (document.body && (document.body.classList.contains('menu-open') || document.body.classList.contains('lb-open'))) return;
+      if (transitionActive()) return;
       const el = e.target;
       const tag = ((el && el.tagName) || '').toLowerCase();
       if (tag === 'input' || tag === 'textarea' || tag === 'select' || (el && el.isContentEditable)) return;
@@ -1892,7 +1897,7 @@
     const canSmooth = !!(window.requestAnimationFrame && window.addEventListener && root && typeof root.scrollTop === 'number');
     smooth = (!reduce && fine && canSmooth) ? createSmooth() : null;
   } catch (err) { smooth = null; }
-  if (smooth) root.classList.add('is-smooth');
+  if (smooth) { var __bleed = document.querySelector('.tilda-bleed'); if (__bleed) __bleed.classList.add('is-smooth'); }
 
 
 

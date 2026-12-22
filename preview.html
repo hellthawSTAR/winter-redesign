@@ -1001,7 +1001,7 @@
     .lb__prev{left:16px}
     .lb__next{right:16px}
     .lb__num{bottom:32px}
-    .lb__origin{top:auto;right:16px;bottom:18px;height:44px;padding:0 12px}
+    .lb__origin{top:24px;left:16px;right:auto;bottom:auto;height:44px;padding:0 12px}
     .cta__ghost{font-size:150px}
     .footer__bottom{flex-direction:column;align-items:flex-start;gap:8px}
   }
@@ -1716,6 +1716,9 @@
   const maxY = () => Math.max(0, root.scrollHeight - window.innerHeight);
   const prefersReduce = () => mm('(prefers-reduced-motion: reduce)');
 
+  /* во время перехода между страницами фон не должен прокручиваться под дверями */
+  const transitionActive = () => !!(transBusy || (ptrans && (ptrans.classList.contains('is-enter') || ptrans.classList.contains('is-busy'))));
+
   /* Один lerp-цикл только во время движения: плавность Espada без постоянного rAF.
      Touch и ctrl+wheel остаются нативными. */
   const createSmooth = () => {
@@ -1757,6 +1760,7 @@
     window.addEventListener('wheel', (e) => {
       if (e.defaultPrevented || e.ctrlKey || e.metaKey) return;
       if (document.body && (document.body.classList.contains('menu-open') || document.body.classList.contains('lb-open'))) return;
+      if (transitionActive()) return;
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
       if (e.target && e.target.closest && e.target.closest('textarea,[data-native-scroll], .t-popup, iframe, video')) return;
       e.preventDefault();
@@ -1772,6 +1776,7 @@
     window.addEventListener('keydown', (e) => {
       if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
       if (document.body && (document.body.classList.contains('menu-open') || document.body.classList.contains('lb-open'))) return;
+      if (transitionActive()) return;
       const el = e.target;
       const tag = ((el && el.tagName) || '').toLowerCase();
       if (tag === 'input' || tag === 'textarea' || tag === 'select' || (el && el.isContentEditable)) return;

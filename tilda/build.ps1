@@ -59,7 +59,20 @@ $scoped = [regex]::Replace($scoped, '(?m)^  h1,h2,h3\{', '  .tilda-bleed h1,.til
 $scoped = [regex]::Replace($scoped, '(?m)^  h1\{', '  .tilda-bleed h1{')
 $scoped = [regex]::Replace($scoped, '(?m)^  h2\{', '  .tilda-bleed h2{')
 $scoped = [regex]::Replace($scoped, '(?m)^  h3\{', '  .tilda-bleed h3{')
+# Глобальные утечки, опасные для Tilda-страницы: сужаем до блока.
+$scoped = $scoped.Replace(':root{', '.tilda-bleed{')
+$scoped = $scoped.Replace('html.is-smooth{scroll-behavior:auto}', '.tilda-bleed.is-smooth{scroll-behavior:auto}')
+$scoped = [regex]::Replace($scoped, '(?m)^  a\{', '  .tilda-bleed a{')
+$scoped = [regex]::Replace($scoped, '(?m)^  a:active\{', '  .tilda-bleed a:active{')
+$scoped = $scoped.Replace('*,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}', '.tilda-bleed,.tilda-bleed *,.tilda-bleed *::before,.tilda-bleed *::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}')
+# Состояния меню/лайтбокса висят на body, но целевые элементы гарантированно внутри нашего блока.
+$scoped = $scoped.Replace('  body.menu-open .burger', '  body.menu-open .tilda-bleed .burger')
+$scoped = $scoped.Replace('  body.menu-open .mnav', '  body.menu-open .tilda-bleed .mnav')
 
+# JS: не меняем <html> и не переименовываем состояния — просто отключаем нативную плавность
+# при программном скролле, чтобы она не конфликтовала с нашим lerp на странице Tilda.
+$script = $script.Replace("if (smooth) root.classList.add('is-smooth');", "if (smooth) { var __bleed = document.querySelector('.tilda-bleed'); if (__bleed) __bleed.classList.add('is-smooth'); }")
+$script = $script.Replace('root.scrollTop = y;', "window.scrollTo({top:y,behavior:'instant'});")
 # Правила ::selection ограничиваем блоком, чтобы не менять выделение на остальных блоках Tilda
 $selScope = {
   param($m)
@@ -99,6 +112,7 @@ $pbody  = [regex]::Replace($pbody, '(?s)\s*<script>.*?</script>', '')
 $pbody  = $pbody.Replace('href="preview.html"', 'href="/"')
 $pstyle = $pstyle.Replace('*{box-sizing:border-box;margin:0;padding:0}', '.tilda-bleed,.tilda-bleed *{box-sizing:border-box;margin:0;padding:0}')
 $pstyle = $pstyle.Replace('a{color:inherit;text-decoration:none}', '.tilda-bleed a{color:inherit;text-decoration:none}')
+$pstyle = $pstyle.Replace(':root{', '.tilda-bleed{')
 $pstyle = $pstyle.Replace('html{scroll-behavior:smooth;overflow-x:clip}', '.tilda-bleed{overflow-x:clip}')
 $pstyle = [regex]::Replace($pstyle, '(?m)^  body\{', '  .tilda-bleed{')
 $pstyle = [regex]::Replace($pstyle, '(?m)^  h1\{', '  .tilda-bleed h1{')
