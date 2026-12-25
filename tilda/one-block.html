@@ -71,10 +71,10 @@
     text-stroke:1.5px #FF8A5E;
     text-shadow:0 0 2px rgba(255,176,140,.95),0 0 8px rgba(255,122,74,.95),0 0 22px rgba(217,104,58,.8),0 0 44px rgba(217,104,58,.5),0 0 80px rgba(217,104,58,.25);
     filter:drop-shadow(0 0 10px rgba(217,104,58,.18));
-    white-space:nowrap; /* «перекрывать» всегда одной строкой */
     overflow-wrap:normal;
     hyphens:none;
   }
+  .hero .outline{white-space:nowrap}
   /* неон: каждый цикл подсвечивает новую подряд идущую группу букв */
   .outline i{display:inline-block;font-style:normal;-webkit-text-stroke:inherit}
   .outline i.is-flicker{animation:neonLetter 2.8s steps(1,end) infinite}
@@ -483,12 +483,15 @@
   /* ---------- CERTIFICATE ---------- */
   .cert{background:var(--paper);padding-top:calc(var(--pad) * .75);padding-bottom:calc(var(--pad) * .75);border-top:1px solid var(--line)}
   .cert__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,4vw,72px);align-items:end}
+  .cert__media,.cert__copy{min-width:0}
   .cert__media{position:relative}
   .cert__frame{background:var(--paper-2);border:1px solid var(--line);padding:clamp(10px,1.4vw,20px)}
   .cert__frame img{width:100%;height:auto;display:block;filter:saturate(.72) contrast(1.02) brightness(.99)}
   .cert__tag{position:absolute;left:0;bottom:clamp(16px,2.2vw,28px);background:var(--ink);color:var(--paper);padding:10px 14px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
   .cert__copy{padding-bottom:10px}
-  .cert__title{font-size:clamp(42px,6.2vw,96px);line-height:.88;letter-spacing:-.03em;margin:12px 0 22px;max-width:760px}
+  .shead__main,.contacts__right,.booking,.cert__rows{min-width:0}
+  .cert__title{font-size:clamp(42px,6.2vw,96px);line-height:.88;letter-spacing:-.03em;margin:12px 0 22px;max-width:760px;overflow-wrap:break-word}
+  .cert__title .outline{white-space:normal}
   .cert__lead{max-width:560px;font-size:16px;line-height:1.75;color:var(--mid);margin:0 0 28px}
   .cert__rows{border-top:1px solid var(--line);margin:0 0 30px}
   .cert__row{display:grid;grid-template-columns:140px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
@@ -556,12 +559,15 @@
   /* ---------- CERTIFICATE ---------- */
   .cert{background:var(--paper);padding-top:calc(var(--pad) * .75);padding-bottom:calc(var(--pad) * .75);border-top:1px solid var(--line)}
   .cert__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,4vw,72px);align-items:end}
+  .cert__media,.cert__copy{min-width:0}
   .cert__media{position:relative}
   .cert__frame{background:var(--paper-2);border:1px solid var(--line);padding:clamp(10px,1.4vw,20px)}
   .cert__frame img{width:100%;height:auto;display:block;filter:saturate(.72) contrast(1.02) brightness(.99)}
   .cert__tag{position:absolute;left:0;bottom:clamp(16px,2.2vw,28px);background:var(--ink);color:var(--paper);padding:10px 14px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
   .cert__copy{padding-bottom:10px}
-  .cert__title{font-size:clamp(42px,6.2vw,96px);line-height:.88;letter-spacing:-.03em;margin:12px 0 22px;max-width:760px}
+  .shead__main,.contacts__right,.booking,.cert__rows{min-width:0}
+  .cert__title{font-size:clamp(42px,6.2vw,96px);line-height:.88;letter-spacing:-.03em;margin:12px 0 22px;max-width:760px;overflow-wrap:break-word}
+  .cert__title .outline{white-space:normal}
   .cert__lead{max-width:560px;font-size:16px;line-height:1.75;color:var(--mid);margin:0 0 28px}
   .cert__rows{border-top:1px solid var(--line);margin:0 0 30px}
   .cert__row{display:grid;grid-template-columns:140px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
@@ -582,12 +588,15 @@
   /* ---------- CERTIFICATE ---------- */
   .cert{background:var(--paper);padding-top:calc(var(--pad) * .75);padding-bottom:calc(var(--pad) * .75);border-top:1px solid var(--line)}
   .cert__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,4vw,72px);align-items:end}
+  .cert__media,.cert__copy{min-width:0}
   .cert__media{position:relative}
   .cert__frame{background:var(--paper-2);border:1px solid var(--line);padding:clamp(10px,1.4vw,20px)}
   .cert__frame img{width:100%;height:auto;display:block;filter:saturate(.72) contrast(1.02) brightness(.99)}
   .cert__tag{position:absolute;left:0;bottom:clamp(16px,2.2vw,28px);background:var(--ink);color:var(--paper);padding:10px 14px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
   .cert__copy{padding-bottom:10px}
-  .cert__title{font-size:clamp(42px,6.2vw,96px);line-height:.88;letter-spacing:-.03em;margin:12px 0 22px;max-width:760px}
+  .shead__main,.contacts__right,.booking,.cert__rows{min-width:0}
+  .cert__title{font-size:clamp(42px,6.2vw,96px);line-height:.88;letter-spacing:-.03em;margin:12px 0 22px;max-width:760px;overflow-wrap:break-word}
+  .cert__title .outline{white-space:normal}
   .cert__lead{max-width:560px;font-size:16px;line-height:1.75;color:var(--mid);margin:0 0 28px}
   .cert__rows{border-top:1px solid var(--line);margin:0 0 30px}
   .cert__row{display:grid;grid-template-columns:140px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
@@ -1087,7 +1096,7 @@
     <a href="#top" class="logo"><b>WINTER</b><span>TATTO STUDIO · OMSK</span></a>
     <nav class="nav">
       <a href="#services">Услуги</a>
-      <a href="#works">Работы</a>
+  <a href="#works">Работы</a>
       <a href="#masters">Мастера</a>
       <a href="#reviews">Отзывы</a>
       <a href="#faq">Вопросы</a>
@@ -1101,7 +1110,7 @@
 
 <nav class="mnav" id="mobileMenu" aria-label="Мобильное меню" aria-hidden="true">
   <a href="#services">Услуги</a>
-      <a href="#works">Работы</a>
+  <a href="#works">Работы</a>
   <a href="#masters">Мастера</a>
   <a href="#reviews">Отзывы</a>
   <a href="#faq">Вопросы</a>
