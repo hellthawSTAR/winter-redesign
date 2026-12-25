@@ -473,6 +473,23 @@
     max-width:56ch;font-size:13px;line-height:1.7;color:var(--mid);
     padding:18px 0 22px;margin:0;
   }
+
+  /* ---------- CERTIFICATE ---------- */
+  .cert{background:var(--paper);padding-top:calc(var(--pad) * .75);padding-bottom:calc(var(--pad) * .75);border-top:1px solid var(--line)}
+  .cert__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,4vw,72px);align-items:end}
+  .cert__media{position:relative}
+  .cert__frame{background:var(--paper-2);border:1px solid var(--line);padding:clamp(10px,1.4vw,20px)}
+  .cert__frame img{width:100%;height:auto;display:block;filter:saturate(.72) contrast(1.02) brightness(.99)}
+  .cert__tag{position:absolute;left:0;bottom:clamp(16px,2.2vw,28px);background:var(--ink);color:var(--paper);padding:10px 14px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+  .cert__copy{padding-bottom:10px}
+  .cert__title{font-size:clamp(42px,6.2vw,96px);line-height:.88;letter-spacing:-.03em;margin:12px 0 22px;max-width:760px}
+  .cert__lead{max-width:560px;font-size:16px;line-height:1.75;color:var(--mid);margin:0 0 28px}
+  .cert__rows{border-top:1px solid var(--line);margin:0 0 30px}
+  .cert__row{display:grid;grid-template-columns:140px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+  .cert__k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mid);padding-top:3px}
+  .cert__v{font-size:15px;line-height:1.6;color:var(--ink)}
+  @media(max-width:980px){.cert__grid{grid-template-columns:1fr;gap:24px;align-items:start}.cert__copy{padding-bottom:0}}
+  @media(max-width:640px){.cert__row{grid-template-columns:1fr;gap:6px}.cert__title{font-size:clamp(38px,11vw,64px)}}
   .works__grid{
     display:grid;
     grid-template-columns:repeat(12,minmax(0,1fr));
@@ -529,7 +546,24 @@
   .works__foot .micro{color:var(--mid)}
 
   @media (max-width:1100px){
-    .works__grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+  
+  /* ---------- CERTIFICATE ---------- */
+  .cert{background:var(--paper);padding-top:calc(var(--pad) * .75);padding-bottom:calc(var(--pad) * .75);border-top:1px solid var(--line)}
+  .cert__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,4vw,72px);align-items:end}
+  .cert__media{position:relative}
+  .cert__frame{background:var(--paper-2);border:1px solid var(--line);padding:clamp(10px,1.4vw,20px)}
+  .cert__frame img{width:100%;height:auto;display:block;filter:saturate(.72) contrast(1.02) brightness(.99)}
+  .cert__tag{position:absolute;left:0;bottom:clamp(16px,2.2vw,28px);background:var(--ink);color:var(--paper);padding:10px 14px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+  .cert__copy{padding-bottom:10px}
+  .cert__title{font-size:clamp(42px,6.2vw,96px);line-height:.88;letter-spacing:-.03em;margin:12px 0 22px;max-width:760px}
+  .cert__lead{max-width:560px;font-size:16px;line-height:1.75;color:var(--mid);margin:0 0 28px}
+  .cert__rows{border-top:1px solid var(--line);margin:0 0 30px}
+  .cert__row{display:grid;grid-template-columns:140px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+  .cert__k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mid);padding-top:3px}
+  .cert__v{font-size:15px;line-height:1.6;color:var(--ink)}
+  @media(max-width:980px){.cert__grid{grid-template-columns:1fr;gap:24px;align-items:start}.cert__copy{padding-bottom:0}}
+  @media(max-width:640px){.cert__row{grid-template-columns:1fr;gap:6px}.cert__title{font-size:clamp(38px,11vw,64px)}}
+  .works__grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
     .work{grid-column:span 2;aspect-ratio:4/5}
     .work--wide{grid-column:span 4;aspect-ratio:4/3.2}
     .work--tall{grid-column:span 2;aspect-ratio:3/4.2}
@@ -538,7 +572,24 @@
     .works__head{grid-template-columns:1fr auto;gap:8px 16px}
     .works__title{grid-column:1/-1}
     .works__meta{justify-self:start}
-    .works__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  
+  /* ---------- CERTIFICATE ---------- */
+  .cert{background:var(--paper);padding-top:calc(var(--pad) * .75);padding-bottom:calc(var(--pad) * .75);border-top:1px solid var(--line)}
+  .cert__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,4vw,72px);align-items:end}
+  .cert__media{position:relative}
+  .cert__frame{background:var(--paper-2);border:1px solid var(--line);padding:clamp(10px,1.4vw,20px)}
+  .cert__frame img{width:100%;height:auto;display:block;filter:saturate(.72) contrast(1.02) brightness(.99)}
+  .cert__tag{position:absolute;left:0;bottom:clamp(16px,2.2vw,28px);background:var(--ink);color:var(--paper);padding:10px 14px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+  .cert__copy{padding-bottom:10px}
+  .cert__title{font-size:clamp(42px,6.2vw,96px);line-height:.88;letter-spacing:-.03em;margin:12px 0 22px;max-width:760px}
+  .cert__lead{max-width:560px;font-size:16px;line-height:1.75;color:var(--mid);margin:0 0 28px}
+  .cert__rows{border-top:1px solid var(--line);margin:0 0 30px}
+  .cert__row{display:grid;grid-template-columns:140px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+  .cert__k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mid);padding-top:3px}
+  .cert__v{font-size:15px;line-height:1.6;color:var(--ink)}
+  @media(max-width:980px){.cert__grid{grid-template-columns:1fr;gap:24px;align-items:start}.cert__copy{padding-bottom:0}}
+  @media(max-width:640px){.cert__row{grid-template-columns:1fr;gap:6px}.cert__title{font-size:clamp(38px,11vw,64px)}}
+  .works__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
     .work,.work--tall{grid-column:span 1;aspect-ratio:4/5}
     .work--wide{grid-column:span 2;aspect-ratio:4/3.6}
     .work__open{opacity:.9;transform:none}
@@ -1029,6 +1080,7 @@
   <div class="wrap header__in">
     <a href="#top" class="logo"><b>WINTER</b><span>TATTO STUDIO · OMSK</span></a>
     <nav class="nav">
+      <a href="#services">Услуги</a>
       <a href="#works">Работы</a>
       <a href="#masters">Мастера</a>
       <a href="#reviews">Отзывы</a>
@@ -1042,7 +1094,8 @@
 </header>
 
 <nav class="mnav" id="mobileMenu" aria-label="Мобильное меню" aria-hidden="true">
-  <a href="#works">Работы</a>
+  <a href="#services">Услуги</a>
+      <a href="#works">Работы</a>
   <a href="#masters">Мастера</a>
   <a href="#reviews">Отзывы</a>
   <a href="#faq">Вопросы</a>
@@ -1060,7 +1113,7 @@
         <span class="micro">Ежедневно 11:00–23:00</span>
       </div>
       <h1>Тату в Омске, которое не хочется <span class="outline" id="outlineWord"><i>п</i><i>е</i><i>р</i><i>е</i><i>к</i><i>р</i><i>ы</i><i>в</i><i>а</i><i>т</i><i>ь</i></span></h1>
-      <p class="hero__sub">Подберём мастера под ваш стиль, нарисуем эскиз и назовём стоимость до сеанса. 5 мастеров, стерильные расходники, центр Омска — Ленина, 47.</p>
+      <p class="hero__sub">Подберём мастера под ваш стиль, нарисуем эскиз и назовём стоимость до сеанса. 6 мастеров, стерильные расходники, центр Омска — Ленина, 47.</p>
       <div class="hero__actions">
         <a class="btn" href="#zapis">Записаться на консультацию</a>
         <a class="link-u" href="#works">Смотреть живые работы</a>
@@ -1079,7 +1132,7 @@
         <span class="micro">Ленина 47<br>Омск</span>
       </div>
       <figure class="hero__shot">
-        <img src="https://static.tildacdn.com/tild6630-3964-4530-b535-356662666164/_.jpg" alt="Команда тату-студии Winter в Омске" fetchpriority="high">
+        <img src="images/team-hero.jpg" alt="Команда тату-студии Winter в Омске" fetchpriority="high">
         <a class="hero__works" href="#works"><b data-count="15">15</b><span>работ<br>в портфолио</span></a>
         <div class="hero__frame" aria-hidden="true"></div>
         <div class="hero__badge" aria-hidden="true"><span class="micro">3D view</span><b>СТУДИЯ / 47</b></div>
@@ -1091,8 +1144,9 @@
             <li><img src="https://static.tildacdn.com/tild3362-3638-4566-a162-623238336565/__.jpg" alt="Коля"></li>
             <li><img src="https://static.tildacdn.com/tild3539-3264-4239-b061-353565343030/__.jpg" alt="Кристина"></li>
             <li><img src="https://static.tildacdn.com/tild3239-6530-4338-a263-663432316637/__.jpg" alt="Катя"></li>
+            <li><img src="images/sergey.jpg" alt="Сергей"></li>
           </ul>
-          <a href="#masters">5 мастеров →</a>
+          <a href="#masters">6 мастеров</a>
         </div>
       </figure>
     </div>
@@ -1121,17 +1175,40 @@
     </form>
   </div>
 </section>
+
+<!-- ============ CERTIFICATE ============ -->
+<section class="section cert" id="certificate">
+  <div class="wrap cert__grid">
+    <div class="cert__media">
+      <div class="cert__frame">
+        <img loading="lazy" decoding="async" src="images/certificate.jpg" alt="Подарочные сертификаты Winter Tattoo в крафтовых конвертах">
+      </div>
+      <span class="cert__tag">Подарочный сертификат</span>
+    </div>
+    <div class="cert__copy">
+      <div class="shead__num">02+ / Сертификат</div>
+      <h2 class="cert__title">Подарок,<br><span class="outline">который не забудут</span></h2>
+      <p class="cert__lead">Сертификат Winter на татуировку, пирсинг или обучение. Оформим в крафтовом конверте — можно забрать в студии или договориться об удобном варианте.</p>
+      <div class="cert__rows">
+        <div class="cert__row"><span class="cert__k">Номинал</span><span class="cert__v">Любая сумма или услуга</span></div>
+        <div class="cert__row"><span class="cert__k">Оформление</span><span class="cert__v">Крафтовый конверт / электронно</span></div>
+        <div class="cert__row"><span class="cert__k">На что</span><span class="cert__v">Татуировка · лазер · пирсинг · обучение</span></div>
+      </div>
+      <a class="btn" href="#zapis">Оформить сертификат</a>
+    </div>
+  </div>
+</section>
 <!-- ============ MARQUEE ============ -->
 <div class="marquee" id="marquee" aria-hidden="true">
   <div class="marquee__row">
     <div class="marquee__track">
       <div class="marquee__half">
-        <span>Тату <i>/</i> Пирсинг <i>/</i> Перекрытие <i>/</i> Исправление <i>/</i> Эскиз <i>/</i></span>
-        <span>Тату <i>/</i> Пирсинг <i>/</i> Перекрытие <i>/</i> Исправление <i>/</i> Эскиз <i>/</i></span>
+        <span>Тату <i>/</i> Лазер <i>/</i> Пирсинг <i>/</i> Обучение <i>/</i> Омск <i>/</i></span>
+        <span>Тату <i>/</i> Лазер <i>/</i> Пирсинг <i>/</i> Обучение <i>/</i> Омск <i>/</i></span>
       </div>
       <div class="marquee__half">
-        <span>Тату <i>/</i> Пирсинг <i>/</i> Перекрытие <i>/</i> Исправление <i>/</i> Эскиз <i>/</i></span>
-        <span>Тату <i>/</i> Пирсинг <i>/</i> Перекрытие <i>/</i> Исправление <i>/</i> Эскиз <i>/</i></span>
+        <span>Тату <i>/</i> Лазер <i>/</i> Пирсинг <i>/</i> Обучение <i>/</i> Омск <i>/</i></span>
+        <span>Тату <i>/</i> Лазер <i>/</i> Пирсинг <i>/</i> Обучение <i>/</i> Омск <i>/</i></span>
       </div>
     </div>
   </div>
@@ -1156,7 +1233,7 @@
       <div class="shead__num">01 / О студии</div>
       <div class="shead__main">
         <h2>Сначала разговор. Потом машинка.</h2>
-        <p>10 000+ клиентов за годы работы. 5 мастеров. Работа, которую не стыдно носить через годы.</p>
+        <p>10 000+ клиентов за годы работы. 6 мастеров. Работа, которую не стыдно носить через годы.</p>
       </div>
     </div>
     <div class="about__grid">
@@ -1180,43 +1257,45 @@
 </section>
 
 <!-- ============ SERVICES ============ -->
-<section class="section services">
+<section class="section services" id="services">
   <div class="wrap">
     <div class="shead">
       <div class="shead__num">02 / Услуги</div>
       <div class="shead__main">
         <h2>Что мы делаем</h2>
-        <p>Цену называем после обсуждения эскиза: размер, детализация, место.</p>
+        <p>Подбираем мастера под задачу, заранее объясняем процесс и называем стоимость до начала работы.</p>
       </div>
     </div>
-    <a class="service" href="#zapis">
-      <span class="service__idx">01</span>
-      <span class="service__name">Татуировки</span>
-      <span class="service__desc">От небольших надписей до крупных проектов в несколько сеансов. Любой стиль — от минимализма до реализма.</span>
-      <span class="service__price">от 2 000 ₽</span>
-      <span class="service__arrow">↗</span>
-    </a>
-    <a class="service" href="#zapis">
-      <span class="service__idx">02</span>
-      <span class="service__name">Перекрытие</span>
-      <span class="service__desc">Закроем старую или неудачную татуировку новым эскизом — с учётом плотности и цвета пигмента.</span>
-      <span class="service__price">индивидуально</span>
-      <span class="service__arrow">↗</span>
-    </a>
-    <a class="service" href="#zapis">
-      <span class="service__idx">03</span>
-      <span class="service__name">Исправление</span>
-      <span class="service__desc">Доработаем контур, цвет и композицию. Сначала оценим, что реально исправить, а что лучше перекрыть.</span>
-      <span class="service__price">по оценке</span>
-      <span class="service__arrow">↗</span>
-    </a>
-    <a class="service" href="#zapis">
-      <span class="service__idx">04</span>
-      <span class="service__name">Пирсинг</span>
-      <span class="service__desc">Прокол и установка украшений в стерильных условиях, с рекомендациями по уходу на заживление.</span>
-      <span class="service__price">уточним по типу</span>
-      <span class="service__arrow">↗</span>
-    </a>
+    <div class="services-list">
+      <a class="service" href="#zapis">
+        <span class="service__idx">01</span>
+        <span class="service__name">Татуировки</span>
+        <span class="service__desc">Мини-тату, надписи, авторские эскизы и крупные проекты. Поможем с идеей, местом и размером.</span>
+        <span class="service__price">от 3 000 ₽</span>
+        <span class="service__arrow">↗</span>
+      </a>
+      <a class="service" href="#zapis">
+        <span class="service__idx">02</span>
+        <span class="service__name">Лазер</span>
+        <span class="service__desc">Осветление и удаление татуировок. Оценим глубину пигмента и подскажем, сколько потребуется сеансов.</span>
+        <span class="service__price">от 500 ₽</span>
+        <span class="service__arrow">↗</span>
+      </a>
+      <a class="service" href="#zapis">
+        <span class="service__idx">03</span>
+        <span class="service__name">Пирсинг</span>
+        <span class="service__desc">Аккуратный прокол в стерильных условиях, подбор украшения и понятные рекомендации по заживлению.</span>
+        <span class="service__price">от 1 500 ₽</span>
+        <span class="service__arrow">↗</span>
+      </a>
+      <a class="service" href="#zapis">
+        <span class="service__idx">04</span>
+        <span class="service__name">Обучение</span>
+        <span class="service__desc">Практика в студии, работа на моделях и поддержка после курса. Три формата — под ваш уровень.</span>
+        <span class="service__price">3 формата · от 24 000 ₽</span>
+        <span class="service__arrow">↗</span>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -1332,6 +1411,13 @@
           <img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild3239-6530-4338-a263-663432316637/__.jpg" alt="Катя, тату-мастер">
           <span class="person__num">05</span>
           <div class="person__body"><b>Катя</b><div class="person__role">Тату-мастер</div><div class="person__tags">Графика · ботаника</div><a class="link-u person__book" href="#zapis" data-master="Катя">Записать к мастеру</a></div>
+        </div>
+      </article>
+      <article class="person">
+        <div class="person__ph">
+          <img loading="lazy" decoding="async" src="images/sergey.jpg" alt="Сергей, тату-мастер">
+          <span class="person__num">06</span>
+          <div class="person__body"><b>Сергей</b><div class="person__role">Тату-мастер</div><div class="person__tags">Реализм · чёрно-белые работы</div><a class="link-u person__book" href="#zapis" data-master="Сергей">Записать к мастеру</a></div>
         </div>
       </article>
     </div>
@@ -1526,7 +1612,8 @@
       <div>
         <h4>Разделы</h4>
         <ul>
-          <li><a href="#works">Работы</a></li>
+          <li><a href="#services">Услуги</a>
+      <a href="#works">Работы</a></li>
           <li><a href="#masters">Мастера</a></li>
           <li><a href="#reviews">Отзывы</a></li>
           <li><a href="#faq">Вопросы</a></li>
