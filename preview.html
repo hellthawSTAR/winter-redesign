@@ -121,7 +121,7 @@
   /* ============ ЭКРАН ЗАГРУЗКИ — «двери» (CSS-only, не зависает) ============ */
   .preload{
     position:fixed;inset:0;z-index:300;display:flex;align-items:stretch;justify-content:stretch;
-    background:transparent;color:var(--paper);pointer-events:none;
+    background:transparent;color:var(--paper);pointer-events:none;overflow:hidden;
   }
   .preload__door{flex:1 1 50%;background:var(--ink);position:relative;min-width:0}
   .preload__door--l{border-right:1px solid rgba(233,240,242,.08);transform-origin:left center;animation:doorL 1.05s cubic-bezier(.76,0,.24,1) .55s both}
@@ -143,7 +143,7 @@
   @media(prefers-reduced-motion:reduce){.preload{display:none}}
 
   /* Переход между страницами — те же «двери» */
-  .ptrans{position:fixed;inset:0;z-index:290;display:flex;pointer-events:none;visibility:hidden}
+  .ptrans{position:fixed;inset:0;z-index:290;display:flex;pointer-events:none;visibility:hidden;overflow:hidden}
   .ptrans.is-busy{pointer-events:auto}
   .ptrans__door{flex:1 1 50%;background:var(--ink)}
   .ptrans__door--l{transform-origin:left center;border-right:1px solid rgba(233,240,242,.08);transform:translateX(-101%)}
@@ -441,22 +441,55 @@
   .about__media .short{aspect-ratio:3/4;transform:translateY(44px)}
 
   /* ============ SERVICES ============ */
-  .services{background:var(--paper-2)}
-  .service{
-    display:grid;grid-template-columns:64px 1.1fr 1.4fr auto 40px;gap:24px;align-items:center;
-    padding:26px 0;border-top:1px solid var(--line);
-    transition:background-color .25s ease,color .25s ease;
-    position:relative;
+  .services{background:var(--paper-2);padding-bottom:0;overflow:hidden}
+  .shead--row{grid-template-columns:auto 1fr auto;align-items:end}
+  .services__nav{display:flex;gap:8px;align-items:center;padding-bottom:6px}
+  .svc-nav{
+    width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;
+    border:1px solid var(--line);background:transparent;color:var(--ink);
+    font:500 16px/1 var(--ui);cursor:pointer;transition:background-color .25s ease,color .25s ease,border-color .25s ease,transform .25s ease;
   }
-  .service:last-child{border-bottom:1px solid var(--line)}
-  .service:hover{background:var(--ink);color:var(--paper)}
-  .service:hover .service__desc,.service:hover .service__idx{color:rgba(255,255,255,.6)}
-  .service:hover .service__arrow{transform:rotate(45deg);color:var(--accent)}
-  .service__idx{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--mid)}
-  .service__name{font-family:var(--display);font-size:clamp(22px,2.4vw,36px);text-transform:uppercase;line-height:1}
-  .service__desc{font-size:13.5px;color:var(--mid);line-height:1.45;max-width:46ch}
-  .service__price{font-family:var(--mono);font-size:11px;letter-spacing:.08em;white-space:nowrap}
-  .service__arrow{font-size:20px;color:var(--mid);transition:.25s}
+  .svc-nav:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .svc-nav:active{transform:translateY(1px)}
+  .svc-nav:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .svc-marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper-2)}
+  .svc-marquee__viewport{overflow:hidden;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y;scroll-behavior:smooth}
+  .svc-marquee__viewport.is-dragging{cursor:grabbing}
+  .svc-marquee__track{display:flex;gap:0;width:max-content;will-change:transform;padding:0}
+  .svc-card{
+    flex:0 0 clamp(280px,28vw,420px);min-width:0;
+    display:flex;flex-direction:column;
+    border-right:1px solid var(--line);
+    background:var(--paper-2);color:inherit;text-decoration:none;
+    transition:background-color .35s ease,color .35s ease;
+  }
+  .svc-card__media{position:relative;aspect-ratio:4/4.8;overflow:hidden;background:#C9D6DA;border-bottom:1px solid var(--line)}
+  .svc-card__media img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) saturate(.15) brightness(.97) contrast(1.04);transition:transform .8s cubic-bezier(.22,1,.36,1),filter .6s ease}
+  .svc-card__num{
+    position:absolute;top:14px;left:14px;z-index:2;
+    font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:rgba(233,240,242,.9);
+    padding:7px 9px;border:1px solid rgba(233,240,242,.28);background:rgba(14,27,32,.22);
+    backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  }
+  .svc-card__body{display:flex;flex-direction:column;gap:14px;padding:22px 22px 24px;min-height:210px}
+  .svc-card__top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+  .svc-card__name{font-family:var(--display);font-size:clamp(30px,3vw,48px);line-height:.9;letter-spacing:-.01em;text-transform:uppercase}
+  .svc-card__price{font-family:var(--mono);font-size:10px;line-height:1.6;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);text-align:right;white-space:nowrap;padding-top:8px;transition:color .35s ease}
+  .svc-card__desc{font-size:13px;line-height:1.7;color:var(--mid);max-width:30ch;transition:color .35s ease}
+  .svc-card__more{
+    margin-top:auto;display:inline-flex;align-items:center;gap:10px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);
+    padding-top:16px;border-top:1px solid var(--line);transition:color .35s ease,border-color .35s ease,gap .35s ease;
+  }
+  .svc-card__more span{transition:transform .35s ease}
+  @media (hover:hover) and (pointer:fine){
+    .svc-card:hover{background:var(--ink);color:var(--paper)}
+    .svc-card:hover .svc-card__price,
+    .svc-card:hover .svc-card__desc{color:rgba(233,240,242,.68)}
+    .svc-card:hover .svc-card__more{color:var(--paper);border-color:rgba(233,240,242,.2);gap:14px}
+    .svc-card:hover .svc-card__more span{transform:translate(3px,-3px)}
+    .svc-card:hover .svc-card__media img{transform:scale(1.04);filter:grayscale(.2) saturate(.55) brightness(.84) contrast(1.05)}
+  }
 
   /* ============ WORKS ============ */
   .works{background:var(--paper);padding-bottom:calc(var(--pad) * .55);position:relative}
@@ -501,9 +534,10 @@
   .work{
     position:relative;margin:0;overflow:hidden;background:#C9D6DA;cursor:zoom-in;
     grid-column:span 3;aspect-ratio:4/5;
-    border:0;
-    transition:transform .45s cubic-bezier(.22,1,.36,1);
+    border:1px solid rgba(14,27,32,.08);
+    transition:transform .45s cubic-bezier(.22,1,.36,1),border-color .35s ease;
   }
+  .work--feature{grid-column:span 6;aspect-ratio:4/4.8}
   .work--wide{grid-column:span 6;aspect-ratio:10/7}
   .work--tall{grid-column:span 3;aspect-ratio:3/4.4}
   .work img{
@@ -571,6 +605,7 @@
   @media(max-width:640px){.cert__row{grid-template-columns:1fr;gap:6px}.cert__title{font-size:clamp(38px,11vw,64px)}}
   .works__grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
     .work{grid-column:span 2;aspect-ratio:4/5}
+    .work--feature{grid-column:span 3;aspect-ratio:4/5}
     .work--wide{grid-column:span 4;aspect-ratio:4/3.2}
     .work--tall{grid-column:span 2;aspect-ratio:3/4.2}
   }
@@ -599,7 +634,7 @@
   @media(max-width:980px){.cert__grid{grid-template-columns:1fr;gap:24px;align-items:start}.cert__copy{padding-bottom:0}}
   @media(max-width:640px){.cert__row{grid-template-columns:1fr;gap:6px}.cert__title{font-size:clamp(38px,11vw,64px)}}
   .works__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-    .work,.work--tall{grid-column:span 1;aspect-ratio:4/5}
+    .work,.work--tall,.work--feature{grid-column:span 1;aspect-ratio:4/5}
     .work--wide{grid-column:span 2;aspect-ratio:4/3.6}
     .work__open{opacity:.9;transform:none}
   }
@@ -748,13 +783,9 @@
   .footer__bottom a:hover{color:#fff}
 
   /* Выделение на тёмном фоне: светлое неоновое свечение */
-  .footer ::selection,.contacts ::selection,.marquee ::selection{background:transparent;color:#F2F7F8;text-shadow:0 0 5px rgba(242,247,248,.95),0 0 14px rgba(233,240,242,.7),0 0 32px rgba(217,104,58,.45),0 0 56px rgba(217,104,58,.25)}
-  .footer ::-moz-selection,.contacts ::-moz-selection,.marquee ::-moz-selection{background:transparent;color:#F2F7F8;text-shadow:0 0 5px rgba(242,247,248,.95),0 0 14px rgba(233,240,242,.7),0 0 32px rgba(217,104,58,.45),0 0 56px rgba(217,104,58,.25)}
-  /* Блок записи — оранжевый фон: тёплое белое свечение */
-  .cta ::selection{background:transparent;color:#FFF7F2;text-shadow:0 0 5px rgba(255,247,242,.95),0 0 14px rgba(255,220,200,.7),0 0 34px rgba(255,255,255,.4)}
-  .cta ::-moz-selection{background:transparent;color:#FFF7F2;text-shadow:0 0 5px rgba(255,247,242,.95),0 0 14px rgba(255,220,200,.7),0 0 34px rgba(255,255,255,.4)}
-  .cta h1::selection,.cta h2::selection,.cta h3::selection{background:transparent;color:#FFF7F2;text-shadow:0 0 6px rgba(255,247,242,1),0 0 16px rgba(255,220,200,.75),0 0 38px rgba(255,255,255,.45)}
-  .cta h1::-moz-selection,.cta h2::-moz-selection,.cta h3::-moz-selection{background:transparent;color:#FFF7F2;text-shadow:0 0 6px rgba(255,247,242,1),0 0 16px rgba(255,220,200,.75),0 0 38px rgba(255,255,255,.45)}
+  /* selection: keep readable, no glow-over-other-text effect */
+  .contacts ::selection,.footer ::selection,.cta ::selection,.marquee ::selection,.drift ::selection,.lb ::selection{background:rgba(233,240,242,.22);color:var(--paper);text-shadow:none}
+  .contacts ::-moz-selection,.footer ::-moz-selection,.cta ::-moz-selection,.marquee ::-moz-selection,.drift ::-moz-selection,.lb ::-moz-selection{background:rgba(233,240,242,.22);color:var(--paper);text-shadow:none}
 
   /* ============ MOBILE BAR ============ */
   .mobar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;gap:8px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:rgba(233,240,242,.98);border-top:1px solid var(--line)}
@@ -831,10 +862,7 @@
 
   .shead__num::after{content:" ✳";display:inline-block;color:var(--accent)}
 
-  .service__name{transition:color .2s}
-  .service:hover .service__name{color:var(--accent)}
-  .service__arrow{transition:transform .3s ease,color .2s ease}
-  .service:hover .service__arrow{transform:translateX(4px);color:var(--accent)}
+
 
   .work:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 
@@ -983,8 +1011,11 @@
 @media(max-width:1100px){
     .nav{gap:18px}
     .header__tel{display:none}
-.footer__top{grid-template-columns:1.2fr .8fr .8fr}
+    .footer__top{grid-template-columns:1.2fr .8fr .8fr}
     .footer__top > :last-child{grid-column:2 / 4}
+    .shead--row{grid-template-columns:auto 1fr;gap:10px 18px}
+    .services__nav{grid-column:1/-1;padding-bottom:0}
+    .svc-card{flex-basis:clamp(300px,40vw,380px)}
   }
   @media(max-width:900px){
     .nav,.header__cta{display:none}
@@ -1018,9 +1049,9 @@
     .about__grid{grid-template-columns:1fr}
     .about__media{order:2;margin-top:34px}
     .about__media .short{transform:none}
-    .service{grid-template-columns:40px 1fr auto;gap:14px;padding:20px 0}
-    .service__desc{display:none}
-    .service__arrow{display:none}
+    .svc-card{flex-basis:78vw}
+    .svc-card__body{min-height:190px;padding:18px 18px 20px}
+    .svc-card__desc{max-width:none}
 .faq__grid{grid-template-columns:1fr}
     .faq__aside{position:static}
     .contacts__grid{grid-template-columns:1fr}
@@ -1045,8 +1076,10 @@
     .footer__top{grid-template-columns:1fr 1fr}
     .booking{grid-template-columns:1fr}
     .booking input{border-right:0}
-    .service{grid-template-columns:34px 1fr auto}
-    .service__price{font-size:10px}
+    .svc-card{flex-basis:84vw}
+    .svc-card__name{font-size:34px}
+    .svc-card__body{min-height:176px}
+    .svc-card__price{font-size:10px}
     .cinfo{grid-template-columns:90px 1fr;gap:10px}
     .contacts__big{font-size:52px}
     .qa summary{grid-template-columns:34px 1fr 24px;padding:18px 0}
@@ -1168,7 +1201,7 @@
     <div class="promo-lead__copy">
       <div class="promo-lead__eyebrow">Акция <b>−15%</b></div>
       <h2 class="promo-lead__title">Оставьте заявку — <em>скидка 15%</em></h2>
-      <p class="promo-lead__text">На любую услугу при записи через сайт. Ответим в рабочие часы.</p>
+      <p class="promo-lead__text">Оставьте заявку — получите скидку 15% на любую услугу. Ответим и подберём удобное время.</p>
     </div>
     <form class="promo-lead__form" data-promo-form>
       <div class="promo-lead__field">
@@ -1185,28 +1218,6 @@
   </div>
 </section>
 
-<!-- ============ CERTIFICATE ============ -->
-<section class="section cert" id="certificate">
-  <div class="wrap cert__grid">
-    <div class="cert__media">
-      <div class="cert__frame">
-        <img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/certificate.jpg" alt="Подарочные сертификаты Winter Tattoo в крафтовых конвертах">
-      </div>
-      <span class="cert__tag">Подарочный сертификат</span>
-    </div>
-    <div class="cert__copy">
-      <div class="shead__num">02+ / Сертификат</div>
-      <h2 class="cert__title">Подарок,<br><span class="outline">который не забудут</span></h2>
-      <p class="cert__lead">Сертификат Winter на татуировку, пирсинг или обучение. Оформим в крафтовом конверте — можно забрать в студии или договориться об удобном варианте.</p>
-      <div class="cert__rows">
-        <div class="cert__row"><span class="cert__k">Номинал</span><span class="cert__v">Любая сумма или услуга</span></div>
-        <div class="cert__row"><span class="cert__k">Оформление</span><span class="cert__v">Крафтовый конверт / электронно</span></div>
-        <div class="cert__row"><span class="cert__k">На что</span><span class="cert__v">Татуировка · лазер · пирсинг · обучение</span></div>
-      </div>
-      <a class="btn" href="#zapis">Оформить сертификат</a>
-    </div>
-  </div>
-</section>
 <!-- ============ MARQUEE ============ -->
 <div class="marquee" id="marquee" aria-hidden="true">
   <div class="marquee__row">
@@ -1268,42 +1279,82 @@
 <!-- ============ SERVICES ============ -->
 <section class="section services" id="services">
   <div class="wrap">
-    <div class="shead">
+    <div class="shead shead--row">
       <div class="shead__num">02 / Услуги</div>
       <div class="shead__main">
         <h2>Что мы делаем</h2>
         <p>Подбираем мастера под задачу, заранее объясняем процесс и называем стоимость до начала работы.</p>
       </div>
+      <div class="services__nav" aria-label="Навигация по услугам">
+        <button class="svc-nav" type="button" data-svc-prev aria-label="Предыдущая услуга">←</button>
+        <button class="svc-nav" type="button" data-svc-next aria-label="Следующая услуга">→</button>
+      </div>
     </div>
-    <div class="services-list">
-      <a class="service" href="#zapis">
-        <span class="service__idx">01</span>
-        <span class="service__name">Татуировки</span>
-        <span class="service__desc">Мини-тату, надписи, авторские эскизы и крупные проекты. Поможем с идеей, местом и размером.</span>
-        <span class="service__price">от 3 000 ₽</span>
-        <span class="service__arrow">↗</span>
-      </a>
-      <a class="service" href="#zapis">
-        <span class="service__idx">02</span>
-        <span class="service__name">Лазер</span>
-        <span class="service__desc">Осветление и удаление татуировок. Оценим глубину пигмента и подскажем, сколько потребуется сеансов.</span>
-        <span class="service__price">от 500 ₽</span>
-        <span class="service__arrow">↗</span>
-      </a>
-      <a class="service" href="#zapis">
-        <span class="service__idx">03</span>
-        <span class="service__name">Пирсинг</span>
-        <span class="service__desc">Аккуратный прокол в стерильных условиях, подбор украшения и понятные рекомендации по заживлению.</span>
-        <span class="service__price">от 1 500 ₽</span>
-        <span class="service__arrow">↗</span>
-      </a>
-      <a class="service" href="#zapis">
-        <span class="service__idx">04</span>
-        <span class="service__name">Обучение</span>
-        <span class="service__desc">Практика в студии, работа на моделях и поддержка после курса. Три формата — под ваш уровень.</span>
-        <span class="service__price">3 формата · от 24 000 ₽</span>
-        <span class="service__arrow">↗</span>
-      </a>
+  </div>
+
+  <div class="svc-marquee" aria-label="Услуги студии">
+    <div class="svc-marquee__viewport" data-svc-viewport>
+      <div class="svc-marquee__track" data-svc-track>
+        <a class="svc-card" href="#zapis">
+          <div class="svc-card__media">
+            <img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild3061-6232-4265-b664-633136316537/HmzZJxvaHQ8.jpg" alt="Татуировки в студии Winter">
+            <span class="svc-card__num">01</span>
+          </div>
+          <div class="svc-card__body">
+            <div class="svc-card__top">
+              <h3 class="svc-card__name">Татуировки</h3>
+              <span class="svc-card__price">от 3 000 ₽</span>
+            </div>
+            <p class="svc-card__desc">Мини-тату, надписи, авторские эскизы и крупные проекты.</p>
+            <span class="svc-card__more">Подробнее <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+
+        <a class="svc-card" href="#zapis">
+          <div class="svc-card__media">
+            <img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild6266-6330-4063-b535-646239366663/Crlvl5CdQPo.jpg" alt="Лазерное удаление татуировок в студии Winter">
+            <span class="svc-card__num">02</span>
+          </div>
+          <div class="svc-card__body">
+            <div class="svc-card__top">
+              <h3 class="svc-card__name">Лазер</h3>
+              <span class="svc-card__price">от 500 ₽</span>
+            </div>
+            <p class="svc-card__desc">Осветление и удаление татуировок. Оценим пигмент и количество сеансов.</p>
+            <span class="svc-card__more">Подробнее <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+
+        <a class="svc-card" href="#zapis">
+          <div class="svc-card__media">
+            <img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild3130-6236-4639-b833-383162393239/0CGpaxMZK0o.jpg" alt="Пирсинг в студии Winter">
+            <span class="svc-card__num">03</span>
+          </div>
+          <div class="svc-card__body">
+            <div class="svc-card__top">
+              <h3 class="svc-card__name">Пирсинг</h3>
+              <span class="svc-card__price">от 1 500 ₽</span>
+            </div>
+            <p class="svc-card__desc">Аккуратный прокол, подбор украшения и рекомендации по заживлению.</p>
+            <span class="svc-card__more">Подробнее <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+
+        <a class="svc-card" href="#zapis">
+          <div class="svc-card__media">
+            <img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild3437-3836-4838-b730-323033393832/EtGQg6eM0A0.jpg" alt="Обучение тату в студии Winter">
+            <span class="svc-card__num">04</span>
+          </div>
+          <div class="svc-card__body">
+            <div class="svc-card__top">
+              <h3 class="svc-card__name">Обучение</h3>
+              <span class="svc-card__price">от 24 000 ₽</span>
+            </div>
+            <p class="svc-card__desc">3 формата обучения: практика в студии, модели и поддержка после курса.</p>
+            <span class="svc-card__more">Подробнее <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+      </div>
     </div>
   </div>
 </section>
@@ -1321,18 +1372,18 @@
     </div>
     <p class="works__lead">Живые работы мастеров Winter. Нажмите на кадр, чтобы открыть в полном размере.</p>
     <div class="works__grid" id="worksGrid">
-      <figure class="work work--wide" data-cat="featured"><img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild3061-6232-4265-b664-633136316537/HmzZJxvaHQ8.jpg" alt="Татуировка студии Winter — работа 01"><figcaption class="work__cap"><span class="work__idx">01</span><span class="work__open">Смотреть</span></figcaption></figure>
-      <figure class="work" data-cat="all"><img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild3063-3031-4230-a336-326537363034/RV3WTKBq1CM.jpg" alt="Татуировка студии Winter — работа 02"><figcaption class="work__cap"><span class="work__idx">02</span><span class="work__open">Смотреть</span></figcaption></figure>
-      <figure class="work work--tall" data-cat="featured"><img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild3130-6236-4639-b833-383162393239/0CGpaxMZK0o.jpg" alt="Татуировка студии Winter — работа 03"><figcaption class="work__cap"><span class="work__idx">03</span><span class="work__open">Смотреть</span></figcaption></figure>
+      <figure class="work work--feature" data-cat="featured"><img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild3061-6232-4265-b664-633136316537/HmzZJxvaHQ8.jpg" alt="Татуировка студии Winter — работа 01"><figcaption class="work__cap"><span class="work__idx">01 / Featured</span><span class="work__open">Смотреть</span></figcaption></figure>
+      <figure class="work work--feature" data-cat="all"><img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild6266-6330-4063-b535-646239366663/Crlvl5CdQPo.jpg" alt="Татуировка студии Winter — работа 02"><figcaption class="work__cap"><span class="work__idx">02 / Selected</span><span class="work__open">Смотреть</span></figcaption></figure>
+      <figure class="work" data-cat="featured"><img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild3130-6236-4639-b833-383162393239/0CGpaxMZK0o.jpg" alt="Татуировка студии Winter — работа 03"><figcaption class="work__cap"><span class="work__idx">03</span><span class="work__open">Смотреть</span></figcaption></figure>
       <figure class="work" data-cat="all"><img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild3235-6638-4539-b534-336364633736/myEJJqYylN8.jpg" alt="Татуировка студии Winter — работа 04"><figcaption class="work__cap"><span class="work__idx">04</span><span class="work__open">Смотреть</span></figcaption></figure>
       <figure class="work" data-cat="featured"><img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild3437-3836-4838-b730-323033393832/EtGQg6eM0A0.jpg" alt="Татуировка студии Winter — работа 05"><figcaption class="work__cap"><span class="work__idx">05</span><span class="work__open">Смотреть</span></figcaption></figure>
       <figure class="work" data-cat="all"><img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild3539-6632-4136-a565-626366383434/io-kx-r_yWk.jpg" alt="Татуировка студии Winter — работа 06"><figcaption class="work__cap"><span class="work__idx">06</span><span class="work__open">Смотреть</span></figcaption></figure>
-      <figure class="work work--wide" data-cat="featured"><img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild6139-3166-4664-b561-613664613537/uYv8rnby4wA.jpg" alt="Татуировка студии Winter — работа 07"><figcaption class="work__cap"><span class="work__idx">07</span><span class="work__open">Смотреть</span></figcaption></figure>
+      <figure class="work" data-cat="featured"><img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild6139-3166-4664-b561-613664613537/uYv8rnby4wA.jpg" alt="Татуировка студии Winter — работа 07"><figcaption class="work__cap"><span class="work__idx">07</span><span class="work__open">Смотреть</span></figcaption></figure>
       <figure class="work" data-cat="all"><img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild6166-3664-4033-b132-623435653433/7zH2k1Mjxsk.jpg" alt="Татуировка студии Winter — работа 08"><figcaption class="work__cap"><span class="work__idx">08</span><span class="work__open">Смотреть</span></figcaption></figure>
-      <figure class="work work--tall" data-cat="featured"><img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild6261-3965-4264-a365-666138346636/NYDt7fZjJ80.jpg" alt="Татуировка студии Winter — работа 09"><figcaption class="work__cap"><span class="work__idx">09</span><span class="work__open">Смотреть</span></figcaption></figure>
+      <figure class="work" data-cat="featured"><img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild6261-3965-4264-a365-666138346636/NYDt7fZjJ80.jpg" alt="Татуировка студии Winter — работа 09"><figcaption class="work__cap"><span class="work__idx">09</span><span class="work__open">Смотреть</span></figcaption></figure>
       <figure class="work" data-cat="all"><img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild6262-6239-4437-a236-353563663037/M2YXw4ad5Uc.jpg" alt="Татуировка студии Winter — работа 10"><figcaption class="work__cap"><span class="work__idx">10</span><span class="work__open">Смотреть</span></figcaption></figure>
       <figure class="work" data-cat="all"><img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild6264-6562-4136-b564-333063323833/VTV7OlGBTKI.jpg" alt="Татуировка студии Winter — работа 11"><figcaption class="work__cap"><span class="work__idx">11</span><span class="work__open">Смотреть</span></figcaption></figure>
-      <figure class="work work--wide" data-cat="featured"><img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild6266-6330-4063-b535-646239366663/Crlvl5CdQPo.jpg" alt="Татуировка студии Winter — работа 12"><figcaption class="work__cap"><span class="work__idx">12</span><span class="work__open">Смотреть</span></figcaption></figure>
+      <figure class="work" data-cat="all"><img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild3063-3031-4230-a336-326537363034/RV3WTKBq1CM.jpg" alt="Татуировка студии Winter — работа 12"><figcaption class="work__cap"><span class="work__idx">12</span><span class="work__open">Смотреть</span></figcaption></figure>
       <figure class="work" data-cat="all"><img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild6334-6138-4535-b131-333836633737/ZW6AMx0oPLA.jpg" alt="Татуировка студии Winter — работа 13"><figcaption class="work__cap"><span class="work__idx">13</span><span class="work__open">Смотреть</span></figcaption></figure>
       <figure class="work" data-cat="all"><img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild6336-3563-4161-a162-373134613035/YqIpkEhOOxc.jpg" alt="Татуировка студии Winter — работа 14"><figcaption class="work__cap"><span class="work__idx">14</span><span class="work__open">Смотреть</span></figcaption></figure>
       <figure class="work" data-cat="all"><img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild6365-3133-4334-b438-633830393438/5QL7o-C9NMk.jpg" alt="Татуировка студии Winter — работа 15"><figcaption class="work__cap"><span class="work__idx">15</span><span class="work__open">Смотреть</span></figcaption></figure>
@@ -1343,6 +1394,29 @@
     </div>
   </div>
 </section>
+<!-- ============ CERTIFICATE ============ -->
+<section class="section cert" id="certificate">
+  <div class="wrap cert__grid">
+    <div class="cert__media">
+      <div class="cert__frame">
+        <img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/certificate.jpg" alt="Подарочные сертификаты Winter Tattoo в крафтовых конвертах">
+      </div>
+      <span class="cert__tag">Подарочный сертификат</span>
+    </div>
+    <div class="cert__copy">
+      <div class="shead__num">02+ / Сертификат</div>
+      <h2 class="cert__title">Подарок,<br><span class="outline">который не забудут</span></h2>
+      <p class="cert__lead">Сертификат Winter на татуировку, пирсинг или обучение. Оформим в крафтовом конверте — можно забрать в студии или договориться об удобном варианте.</p>
+      <div class="cert__rows">
+        <div class="cert__row"><span class="cert__k">Номинал</span><span class="cert__v">Любая сумма или услуга</span></div>
+        <div class="cert__row"><span class="cert__k">Оформление</span><span class="cert__v">Крафтовый конверт / электронно</span></div>
+        <div class="cert__row"><span class="cert__k">На что</span><span class="cert__v">Татуировка · лазер · пирсинг · обучение</span></div>
+      </div>
+      <a class="btn" href="#zapis">Оформить сертификат</a>
+    </div>
+  </div>
+</section>
+
 <!-- ============ DRIFT BAND ============ -->
 <div class="drift" id="drift" aria-hidden="true">
   <div class="drift__row">
@@ -1708,7 +1782,7 @@
     marqueeTracks.forEach((t, i) => { marqueeWidths[i] = (t.scrollWidth / 2) || 1; });
   };
   const setBands = (y) => {
-    if (reduce) return;
+    if (reduce) { driftTracks.concat(marqueeTracks).forEach(t => { t.style.transform = ''; }); return; }
     const apply = (tracks, widths, speed) => {
       tracks.forEach((t, i) => {
         const span = widths[i] || (t.scrollWidth / 2) || 1;
@@ -1859,6 +1933,20 @@
       if (transitionActive()) return;
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
       if (e.target && e.target.closest && e.target.closest('textarea,[data-native-scroll], .t-popup, iframe, video')) return;
+      // allow native scroll inside nested scrollable containers
+      let sc = e.target && e.target.closest ? e.target.closest('*') : null;
+      while (sc && sc !== document.body && sc !== document.documentElement) {
+        const cs = getComputedStyle(sc);
+        const oy = cs.overflowY;
+        const canScroll = (oy === 'auto' || oy === 'scroll' || oy === 'overlay') && sc.scrollHeight > sc.clientHeight + 1;
+        if (canScroll) {
+          const dy = e.deltaY;
+          const atTop = sc.scrollTop <= 0;
+          const atBottom = sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 1;
+          if (!((dy < 0 && atTop) || (dy > 0 && atBottom))) return;
+        }
+        sc = sc.parentElement;
+      }
       e.preventDefault();
       let dy = e.deltaY;
       if (e.deltaMode === 1) dy *= 16;
@@ -1933,6 +2021,7 @@
       if (e.target && (e.target.tagName === 'IMG' || e.target.tagName === 'IFRAME')) syncBounds();
     }, true);
     const boundsTimer = setInterval(syncBounds, 500);
+    window.addEventListener('pagehide', () => clearInterval(boundsTimer), { once:true });
 
     return {
       on(fn) { subs.push(fn); },
@@ -2120,9 +2209,19 @@
   burger.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
   $$('.mnav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && document.body.classList.contains('menu-open')) {
+    if (!document.body.classList.contains('menu-open')) return;
+    if (e.key === 'Escape') {
       setMenu(false);
       burger.focus({ preventScroll:true });
+      return;
+    }
+    if (e.key === 'Tab') {
+      const ring = [burger, ...Array.from(mobileMenu.querySelectorAll('a[href],button:not([disabled])'))].filter(el => el && el.offsetParent !== null);
+      if (!ring.length) return;
+      const at = ring.indexOf(document.activeElement);
+      e.preventDefault();
+      const idx = at < 0 ? 0 : (at + (e.shiftKey ? -1 : 1) + ring.length) % ring.length;
+      ring[idx].focus();
     }
   });
 
@@ -2155,7 +2254,7 @@
 
     const groups = [
       '.shead', '.about__quote', '.about__grid p', '.about__list li', '.about__media',
-      '.service', '.works__head', '.work', '.works__foot', '.revstrip', '.qa',
+      '.svc-card', '.works__head', '.work', '.works__foot', '.revstrip', '.qa',
       '.cinfo', '.contacts__big', '.contacts__map', '.cta h2', '.cta .micro',
       '.cta p', '.cta__field', '.cta__check', '.footer__top > *', '.footer__bottom'
     ];
@@ -2511,10 +2610,12 @@
       else if (e.key === 'ArrowLeft') { const {v,at}=posInVisible(cur); show(v[(at-1+v.length)%v.length], true, -1); }
       else if (e.key === 'ArrowRight') { const {v,at}=posInVisible(cur); show(v[(at+1)%v.length], true, 1); }
       else if (e.key === 'Tab') {
-        const ring = [$('.lb__close', lb), $('.lb__prev', lb), $('.lb__next', lb)];
+        const ring = [$('.lb__close', lb), $('.lb__prev', lb), $('.lb__next', lb), $('.lb__origin', lb)].filter(el => el && el.offsetParent !== null);
+        if (!ring.length) return;
         const at = ring.indexOf(document.activeElement);
         e.preventDefault();
-        ring[(at + (e.shiftKey ? -1 : 1) + ring.length) % ring.length].focus();
+        const idx = at < 0 ? 0 : (at + (e.shiftKey ? -1 : 1) + ring.length) % ring.length;
+        ring[idx].focus();
       }
     });
   }
@@ -2597,6 +2698,143 @@
       else openQA(d);
     });
   });
+
+  /* ===== SERVICES: auto-scroll strip (pauses on hover/drag, respects reduced motion) ===== */
+  (() => {
+    const viewport = document.querySelector('[data-svc-viewport]');
+    const track = document.querySelector('[data-svc-track]');
+    if (!viewport || !track) return;
+    const prevBtn = document.querySelector('[data-svc-prev]');
+    const nextBtn = document.querySelector('[data-svc-next]');
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fine = window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+    const cards = Array.from(track.children);
+    if (!cards.length) return;
+    cards.forEach(c => {
+      const clone = c.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      clone.setAttribute('tabindex', '-1');
+      track.appendChild(clone);
+    });
+
+    let x = 0;
+    let w = 1;
+    let paused = false;
+    let dragging = false;
+    let startX = 0;
+    let startOffset = 0;
+    let moved = false;
+    let raf = 0;
+    let last = 0;
+    let resumeT = 0;
+
+    const measure = () => { w = track.scrollWidth / 2 || 1; };
+    const norm = (v) => {
+      let n = v % w;
+      if (n > 0) n -= w;
+      if (n <= -w) n += w;
+      return n;
+    };
+    const apply = () => { track.style.transform = 'translate3d(' + x + 'px,0,0)'; };
+
+    measure();
+    apply();
+
+    const step = (t) => {
+      raf = requestAnimationFrame(step);
+      if (!last) { last = t; return; }
+      const dt = Math.min(48, t - last);
+      last = t;
+      if (reduce || dragging || paused) return;
+      x = norm(x - 0.032 * dt);
+      apply();
+    };
+
+    const pause = () => { paused = true; clearTimeout(resumeT); };
+    const resume = () => { paused = false; last = 0; };
+    const pauseBriefly = (ms) => {
+      pause();
+      clearTimeout(resumeT);
+      resumeT = setTimeout(() => {
+        if (!dragging && !(fine && viewport.matches(':hover'))) resume();
+      }, ms || 1800);
+    };
+
+    const cardStep = () => {
+      const first = track.children[0];
+      const gap = 0;
+      return first ? (first.getBoundingClientRect().width + gap) : Math.max(280, viewport.clientWidth * 0.8);
+    };
+    const scrollByCards = (dir) => {
+      measure();
+      const stepSize = cardStep();
+      x = norm(x + (dir * stepSize));
+      apply();
+      pauseBriefly(2200);
+    };
+
+    if (prevBtn) prevBtn.addEventListener('click', () => scrollByCards(1));
+    if (nextBtn) nextBtn.addEventListener('click', () => scrollByCards(-1));
+
+    if (fine) {
+      viewport.addEventListener('mouseenter', pause);
+      viewport.addEventListener('mouseleave', () => { if (!dragging) resume(); });
+      if (prevBtn) { prevBtn.addEventListener('mouseenter', pause); prevBtn.addEventListener('mouseleave', () => { if (!dragging && !(fine && viewport.matches(':hover'))) pauseBriefly(1200); }); }
+      if (nextBtn) { nextBtn.addEventListener('mouseenter', pause); nextBtn.addEventListener('mouseleave', () => { if (!dragging && !(fine && viewport.matches(':hover'))) pauseBriefly(1200); }); }
+    }
+
+    // keyboard when viewport focused
+    viewport.tabIndex = 0;
+    viewport.setAttribute('role', 'region');
+    viewport.setAttribute('aria-label', viewport.getAttribute('aria-label') || 'Лента услуг');
+    viewport.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); scrollByCards(1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); scrollByCards(-1); }
+    });
+
+    viewport.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      dragging = true;
+      moved = false;
+      startX = e.clientX;
+      startOffset = x;
+      viewport.classList.add('is-dragging');
+      if (viewport.setPointerCapture) viewport.setPointerCapture(e.pointerId);
+      pause();
+    });
+    viewport.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 4) moved = true;
+      x = norm(startOffset + dx);
+      apply();
+    });
+    const endDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      viewport.classList.remove('is-dragging');
+      if (moved) {
+        viewport.__dragJustEnded = true;
+        setTimeout(() => { viewport.__dragJustEnded = false; }, 0);
+      }
+      if (!(fine && viewport.matches(':hover'))) pauseBriefly(1400);
+    };
+    viewport.addEventListener('pointerup', endDrag);
+    viewport.addEventListener('pointercancel', endDrag);
+
+    viewport.addEventListener('click', (e) => {
+      if (viewport.__dragJustEnded) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+
+    let resizeT = 0;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeT);
+      resizeT = setTimeout(() => { const r = x / (w || 1); measure(); x = norm(r * w); apply(); }, 80);
+    }, { passive:true });
+    window.addEventListener('load', () => { measure(); apply(); }, { once:true });
+
+    if (!reduce) raf = requestAnimationFrame(step);
+  })();
 
   $$('form').forEach(f => {
     f.addEventListener('submit', (e) => {
