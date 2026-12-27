@@ -2733,14 +2733,8 @@
     const nextBtn = document.querySelector('[data-svc-next]');
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const fine = window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches;
-    const cards = Array.from(track.children);
-    if (!cards.length) return;
-    cards.forEach(c => {
-      const clone = c.cloneNode(true);
-      clone.setAttribute('aria-hidden', 'true');
-      clone.setAttribute('tabindex', '-1');
-      track.appendChild(clone);
-    });
+    const originals = Array.from(track.children);
+    if (!originals.length) return;
 
     let x = 0;
     let w = 1;
@@ -2753,7 +2747,28 @@
     let last = 0;
     let resumeT = 0;
 
-    const measure = () => { w = track.scrollWidth / 2 || 1; };
+    const getSetWidth = () => {
+      let sum = 0;
+      for (let i = 0; i < originals.length; i++) sum += originals[i].getBoundingClientRect().width;
+      return sum || 1;
+    };
+
+    const build = () => {
+      // keep only originals, then clone enough sets to cover viewport on both sides
+      Array.from(track.children).forEach((node, i) => { if (i >= originals.length) node.remove(); });
+      const base = getSetWidth();
+      const need = Math.ceil((viewport.clientWidth + base * 2) / base) + 2; // total sets
+      for (let s = 1; s < need; s++) {
+        originals.forEach(c => {
+          const clone = c.cloneNode(true);
+          clone.setAttribute('aria-hidden', 'true');
+          clone.setAttribute('tabindex', '-1');
+          track.appendChild(clone);
+        });
+      }
+      w = base;
+    };
+
     const norm = (v) => {
       let n = v % w;
       if (n > 0) n -= w;
@@ -2762,7 +2777,7 @@
     };
     const apply = () => { track.style.transform = 'translate3d(' + x + 'px,0,0)'; };
 
-    measure();
+    build();
     apply();
 
     const step = (t) => {
@@ -2786,12 +2801,13 @@
     };
 
     const cardStep = () => {
-      const first = track.children[0];
-      const gap = 0;
-      return first ? (first.getBoundingClientRect().width + gap) : Math.max(280, viewport.clientWidth * 0.8);
+      const first = originals[0];
+      return first ? first.getBoundingClientRect().width : Math.max(280, viewport.clientWidth * 0.8);
     };
     const scrollByCards = (dir) => {
-      measure();
+      const ratio = x / (w || 1);
+      build();
+      x = norm(ratio * w);
       const stepSize = cardStep();
       x = norm(x + (dir * stepSize));
       apply();
@@ -2854,9 +2870,14 @@
     let resizeT = 0;
     window.addEventListener('resize', () => {
       clearTimeout(resizeT);
-      resizeT = setTimeout(() => { const r = x / (w || 1); measure(); x = norm(r * w); apply(); }, 80);
+      resizeT = setTimeout(() => {
+        const ratio = x / (w || 1);
+        build();
+        x = norm(ratio * w);
+        apply();
+      }, 80);
     }, { passive:true });
-    window.addEventListener('load', () => { measure(); apply(); }, { once:true });
+    window.addEventListener('load', () => { const ratio = x / (w || 1); build(); x = norm(ratio * w); apply(); }, { once:true });
 
     if (!reduce) raf = requestAnimationFrame(step);
   })();
