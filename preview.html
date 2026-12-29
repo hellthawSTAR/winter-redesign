@@ -506,6 +506,13 @@
     max-width:56ch;font-size:13px;line-height:1.7;color:var(--mid);
     padding:18px 0 22px;margin:0;
   }
+  .works__sub{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:14px 0 12px;margin:32px 0 10px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);
+  }
+  .works__group:first-child .works__sub{margin-top:0;border-top:none;padding-top:0}
+  .works__sub span:last-child{color:var(--mid);font-weight:400}
 
   /* ---------- CERTIFICATE ---------- */
   .cert{background:var(--paper);padding-top:calc(var(--pad) * .75);padding-bottom:calc(var(--pad) * .75);border-top:1px solid var(--line)}
@@ -553,7 +560,7 @@
   }
   .work::after{content:none}
   .work__cap{
-    position:absolute;left:0;right:0;top:0;z-index:3;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
+    position:absolute;left:0;right:0;top:0;z-index:3;display:flex;justify-content:flex-end;align-items:flex-start;gap:12px;
     padding:12px 12px 0;color:var(--ink);pointer-events:none;
   }
   .work__idx{
@@ -611,6 +618,7 @@
   }
   @media (max-width:700px){
     .works__head{grid-template-columns:1fr auto;gap:8px 16px}
+  .works__sub{margin:22px 0 8px;padding:10px 0;font-size:10px}
     .works__title{grid-column:1/-1}
     .works__meta{justify-self:start}
   
@@ -1129,7 +1137,7 @@
       <a href="#faq">Вопросы</a>
       <a href="#contacts">Контакты</a>
     </nav>
-    <a class="header__tel" href="tel:+79959991607">+7 995 999-16-07</a>
+    <a class="header__tel" href="tel:+79139614133">+7-913-961-41-33</a>
     <a class="header__cta" href="#zapis">Записаться</a>
     <button class="burger" aria-label="Меню" aria-expanded="false" aria-controls="mobileMenu"><i></i><i></i><i></i></button>
   </div>
@@ -1366,27 +1374,74 @@
       <div class="shead__num">03 / Работы</div>
       <h2 class="works__title">Портфолио</h2>
       <div class="works__meta">
-        <span class="works__count"><b>15</b> работ</span>
+        <span class="works__count"><b>51</b> работа</span>
         <a class="link-u" href="https://vk.com/wintertat" target="_blank" rel="noopener">Ещё в VK</a>
       </div>
     </div>
-    <p class="works__lead">Живые работы мастеров Winter. Нажмите на кадр, чтобы открыть в полном размере.</p>
-    <div class="works__grid" id="worksGrid">
-      <figure class="work work--feature" data-cat="featured"><img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild3061-6232-4265-b664-633136316537/HmzZJxvaHQ8.jpg" alt="Татуировка студии Winter — работа 01"><figcaption class="work__cap"><span class="work__idx">01 / Featured</span><span class="work__open">Смотреть</span></figcaption></figure>
-      <figure class="work work--feature" data-cat="all"><img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild6266-6330-4063-b535-646239366663/Crlvl5CdQPo.jpg" alt="Татуировка студии Winter — работа 02"><figcaption class="work__cap"><span class="work__idx">02 / Selected</span><span class="work__open">Смотреть</span></figcaption></figure>
-      <figure class="work" data-cat="featured"><img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild3130-6236-4639-b833-383162393239/0CGpaxMZK0o.jpg" alt="Татуировка студии Winter — работа 03"><figcaption class="work__cap"><span class="work__idx">03</span><span class="work__open">Смотреть</span></figcaption></figure>
-      <figure class="work" data-cat="all"><img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild3235-6638-4539-b534-336364633736/myEJJqYylN8.jpg" alt="Татуировка студии Winter — работа 04"><figcaption class="work__cap"><span class="work__idx">04</span><span class="work__open">Смотреть</span></figcaption></figure>
-      <figure class="work" data-cat="featured"><img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild3437-3836-4838-b730-323033393832/EtGQg6eM0A0.jpg" alt="Татуировка студии Winter — работа 05"><figcaption class="work__cap"><span class="work__idx">05</span><span class="work__open">Смотреть</span></figcaption></figure>
-      <figure class="work" data-cat="all"><img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild3539-6632-4136-a565-626366383434/io-kx-r_yWk.jpg" alt="Татуировка студии Winter — работа 06"><figcaption class="work__cap"><span class="work__idx">06</span><span class="work__open">Смотреть</span></figcaption></figure>
-      <figure class="work" data-cat="featured"><img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild6139-3166-4664-b561-613664613537/uYv8rnby4wA.jpg" alt="Татуировка студии Winter — работа 07"><figcaption class="work__cap"><span class="work__idx">07</span><span class="work__open">Смотреть</span></figcaption></figure>
-      <figure class="work" data-cat="all"><img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild6166-3664-4033-b132-623435653433/7zH2k1Mjxsk.jpg" alt="Татуировка студии Winter — работа 08"><figcaption class="work__cap"><span class="work__idx">08</span><span class="work__open">Смотреть</span></figcaption></figure>
-      <figure class="work" data-cat="featured"><img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild6261-3965-4264-a365-666138346636/NYDt7fZjJ80.jpg" alt="Татуировка студии Winter — работа 09"><figcaption class="work__cap"><span class="work__idx">09</span><span class="work__open">Смотреть</span></figcaption></figure>
-      <figure class="work" data-cat="all"><img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild6262-6239-4437-a236-353563663037/M2YXw4ad5Uc.jpg" alt="Татуировка студии Winter — работа 10"><figcaption class="work__cap"><span class="work__idx">10</span><span class="work__open">Смотреть</span></figcaption></figure>
-      <figure class="work" data-cat="all"><img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild6264-6562-4136-b564-333063323833/VTV7OlGBTKI.jpg" alt="Татуировка студии Winter — работа 11"><figcaption class="work__cap"><span class="work__idx">11</span><span class="work__open">Смотреть</span></figcaption></figure>
-      <figure class="work" data-cat="all"><img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild3063-3031-4230-a336-326537363034/RV3WTKBq1CM.jpg" alt="Татуировка студии Winter — работа 12"><figcaption class="work__cap"><span class="work__idx">12</span><span class="work__open">Смотреть</span></figcaption></figure>
-      <figure class="work" data-cat="all"><img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild6334-6138-4535-b131-333836633737/ZW6AMx0oPLA.jpg" alt="Татуировка студии Winter — работа 13"><figcaption class="work__cap"><span class="work__idx">13</span><span class="work__open">Смотреть</span></figcaption></figure>
-      <figure class="work" data-cat="all"><img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild6336-3563-4161-a162-373134613035/YqIpkEhOOxc.jpg" alt="Татуировка студии Winter — работа 14"><figcaption class="work__cap"><span class="work__idx">14</span><span class="work__open">Смотреть</span></figcaption></figure>
-      <figure class="work" data-cat="all"><img loading="lazy" decoding="async" src="https://static.tildacdn.com/tild6365-3133-4334-b438-633830393438/5QL7o-C9NMk.jpg" alt="Татуировка студии Winter — работа 15"><figcaption class="work__cap"><span class="work__idx">15</span><span class="work__open">Смотреть</span></figcaption></figure>
+    <p class="works__lead">Живые работы мастеров Winter: татуировки и пирсинг. Нажмите на кадр, чтобы открыть в полном размере.</p>
+    <div id="worksGrid">
+
+      <div class="works__group">
+        <div class="works__sub"><span>01 / Татуировки</span><span>31 работа</span></div>
+        <div class="works__grid">
+          <figure class="work work--feature" data-cat="tattoo"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/tattoo-01.jpg" alt="Татуировка студии Winter — работа 01"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work work--feature" data-cat="tattoo"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/tattoo-02.jpg" alt="Татуировка студии Winter — работа 02"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="tattoo"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/tattoo-03.jpg" alt="Татуировка студии Winter — работа 03"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="tattoo"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/tattoo-04.jpg" alt="Татуировка студии Winter — работа 04"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="tattoo"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/tattoo-05.jpg" alt="Татуировка студии Winter — работа 05"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="tattoo"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/tattoo-06.jpg" alt="Татуировка студии Winter — работа 06"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="tattoo"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/tattoo-07.jpg" alt="Татуировка студии Winter — работа 07"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="tattoo"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/tattoo-08.jpg" alt="Татуировка студии Winter — работа 08"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="tattoo"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/tattoo-09.jpg" alt="Татуировка студии Winter — работа 09"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="tattoo"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/tattoo-10.jpg" alt="Татуировка студии Winter — работа 10"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="tattoo"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/tattoo-11.jpg" alt="Татуировка студии Winter — работа 11"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="tattoo"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/tattoo-12.jpg" alt="Татуировка студии Winter — работа 12"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="tattoo"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/tattoo-13.jpg" alt="Татуировка студии Winter — работа 13"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="tattoo"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/tattoo-14.jpg" alt="Татуировка студии Winter — работа 14"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="tattoo"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/tattoo-15.jpg" alt="Татуировка студии Winter — работа 15"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="tattoo"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/tattoo-16.jpg" alt="Татуировка студии Winter — работа 16"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="tattoo"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/tattoo-17.jpg" alt="Татуировка студии Winter — работа 17"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="tattoo"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/tattoo-18.jpg" alt="Татуировка студии Winter — работа 18"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="tattoo"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/tattoo-19.jpg" alt="Татуировка студии Winter — работа 19"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="tattoo"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/tattoo-20.jpg" alt="Татуировка студии Winter — работа 20"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="tattoo"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/tattoo-21.jpg" alt="Татуировка студии Winter — работа 21"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="tattoo"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/tattoo-22.jpg" alt="Татуировка студии Winter — работа 22"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="tattoo"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/tattoo-23.jpg" alt="Татуировка студии Winter — работа 23"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="tattoo"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/tattoo-24.jpg" alt="Татуировка студии Winter — работа 24"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="tattoo"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/tattoo-25.jpg" alt="Татуировка студии Winter — работа 25"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="tattoo"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/tattoo-26.jpg" alt="Татуировка студии Winter — работа 26"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="tattoo"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/tattoo-27.jpg" alt="Татуировка студии Winter — работа 27"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="tattoo"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/tattoo-28.jpg" alt="Татуировка студии Winter — работа 28"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="tattoo"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/tattoo-29.jpg" alt="Татуировка студии Winter — работа 29"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="tattoo"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/tattoo-30.jpg" alt="Татуировка студии Winter — работа 30"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="tattoo"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/tattoo-31.jpg" alt="Татуировка студии Winter — работа 31"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+        </div>
+      </div>
+      <div class="works__group">
+        <div class="works__sub"><span>02 / Пирсинг</span><span>20 работ</span></div>
+        <div class="works__grid">
+          <figure class="work work--feature" data-cat="piercing"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/piercing-01.jpg" alt="Пирсинг студии Winter — работа 32"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work work--feature" data-cat="piercing"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/piercing-02.jpg" alt="Пирсинг студии Winter — работа 33"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="piercing"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/piercing-03.jpg" alt="Пирсинг студии Winter — работа 34"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="piercing"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/piercing-04.jpg" alt="Пирсинг студии Winter — работа 35"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="piercing"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/piercing-05.jpg" alt="Пирсинг студии Winter — работа 36"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="piercing"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/piercing-06.jpg" alt="Пирсинг студии Winter — работа 37"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="piercing"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/piercing-07.jpg" alt="Пирсинг студии Winter — работа 38"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="piercing"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/piercing-08.jpg" alt="Пирсинг студии Winter — работа 39"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="piercing"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/piercing-09.jpg" alt="Пирсинг студии Winter — работа 40"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="piercing"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/piercing-10.jpg" alt="Пирсинг студии Winter — работа 41"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="piercing"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/piercing-11.jpg" alt="Пирсинг студии Winter — работа 42"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="piercing"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/piercing-12.jpg" alt="Пирсинг студии Winter — работа 43"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="piercing"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/piercing-13.jpg" alt="Пирсинг студии Winter — работа 44"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="piercing"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/piercing-14.jpg" alt="Пирсинг студии Winter — работа 45"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="piercing"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/piercing-15.jpg" alt="Пирсинг студии Winter — работа 46"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="piercing"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/piercing-16.jpg" alt="Пирсинг студии Winter — работа 47"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="piercing"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/piercing-17.jpg" alt="Пирсинг студии Winter — работа 48"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="piercing"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/piercing-18.jpg" alt="Пирсинг студии Winter — работа 49"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="piercing"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/piercing-19.jpg" alt="Пирсинг студии Winter — работа 50"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+          <figure class="work" data-cat="piercing"><img loading="lazy" decoding="async" src="https://hellthawstar.github.io/winter-redesign/images/portfolio/piercing-20.jpg" alt="Пирсинг студии Winter — работа 51"><figcaption class="work__cap"><span class="work__open">Смотреть</span></figcaption></figure>
+        </div>
+      </div>
     </div>
     <div class="works__foot">
       <span class="micro">Больше живых и заживших работ — в группе</span>
@@ -1614,7 +1669,7 @@
       </details>
       <details class="qa">
         <summary><span class="qa__n">07</span><span class="qa__q">Как записаться?</span><span class="qa__ico"></span></summary>
-        <div class="qa__a"><div class="qa__a-in">Оставьте заявку на сайте или позвоните: +7 (995) 999-16-07. Администратор уточнит идею, подберёт мастера и предложит свободное время. Работаем ежедневно с 11:00 до 23:00.</div></div>
+        <div class="qa__a"><div class="qa__a-in">Оставьте заявку на сайте или позвоните: +7-913-961-41-33. Администратор уточнит идею, подберёт мастера и предложит свободное время. Работаем ежедневно с 11:00 до 23:00.</div></div>
       </details>
     </div>
   </div>
@@ -1635,7 +1690,7 @@
         <div class="contacts__big">Ленина <span>47</span></div>
         <dl>
           <div class="cinfo"><dt>Адрес</dt><dd>Омск, ул. Ленина, 47<small>Вход с улицы, первый этаж</small></dd></div>
-          <div class="cinfo"><dt>Телефон</dt><dd><a href="tel:+79959991607">+7 (995) 999-16-07</a><small>Звонок или Telegram / WhatsApp</small></dd></div>
+          <div class="cinfo"><dt>Телефон</dt><dd><a href="tel:+79139614133">+7-913-961-41-33</a><small>Звонок или Telegram / WhatsApp</small></dd></div>
           <div class="cinfo"><dt>Часы</dt><dd>Ежедневно, 11:00–23:00<small>Последний сеанс — по договорённости</small></dd></div>
           <div class="cinfo"><dt>Соцсети</dt><dd><a href="https://vk.com/wintertat" target="_blank" rel="noopener">vk.com/wintertat</a></dd></div>
         </dl>
@@ -1705,7 +1760,7 @@
       <div>
         <h4>Контакты</h4>
         <ul>
-          <li><a href="tel:+79959991607">+7 995 999-16-07</a></li>
+          <li><a href="tel:+79139614133">+7-913-961-41-33</a></li>
           <li>Омск, Ленина, 47</li>
           <li>11:00–23:00</li>
         </ul>
@@ -1714,8 +1769,8 @@
         <h4>Соцсети</h4>
         <ul>
           <li><a href="https://vk.com/wintertat" target="_blank" rel="noopener">ВКонтакте</a></li>
-          <li><a href="https://t.me/+79959991607" target="_blank" rel="noopener">Telegram</a></li>
-          <li><a href="https://wa.me/79959991607" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="https://t.me/+79139614133" target="_blank" rel="noopener">Telegram</a></li>
+          <li><a href="https://wa.me/79139614133" target="_blank" rel="noopener">WhatsApp</a></li>
         </ul>
       </div>
     </div>
@@ -1735,7 +1790,7 @@
 </button>
 
 <div class="mobar">
-  <a class="btn btn--ghost" href="tel:+79959991607">Позвонить</a>
+  <a class="btn btn--ghost" href="tel:+79139614133">Позвонить</a>
   <a class="btn" href="#zapis">Записаться</a>
 </div>
 
@@ -2879,7 +2934,7 @@
       const lines = ['Заявка с сайта Winter', name ? 'Имя: ' + name : '', phone ? 'Телефон: ' + phone : '', way ? 'Способ связи: ' + way : '', idea ? 'Идея: ' + idea : ''].filter(Boolean);
       const text = encodeURIComponent(lines.join('\n'));
       hint.innerHTML = 'Для быстрого ответа продублируйте заявку: ' +
-        '<a href="https://wa.me/79959991607?text=' + text + '" target="_blank" rel="noopener">в WhatsApp →</a>';
+        '<a href="https://wa.me/79139614133?text=' + text + '" target="_blank" rel="noopener">в WhatsApp →</a>';
       hint.hidden = false;
       setTimeout(() => { btn.textContent = original; btn.classList.remove('booking__ok'); }, 2600);
     });
