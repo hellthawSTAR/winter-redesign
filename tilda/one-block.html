@@ -429,6 +429,10 @@
   .shead__num{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--mid);padding-top:10px}
   .shead__main{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
   .shead h2{max-width:16ch}
+  /* заголовок «Сначала разговор. Потом машинка.» — всегда одной строкой */
+  .about .shead__main{display:block}
+  .about .shead__main h2{max-width:none;white-space:nowrap;font-size:clamp(15px,4.3vw,62px)}
+  .about .shead__main p{margin-top:12px}
   .shead p{max-width:38ch;font-size:14px;margin-bottom:6px}
 
   /* ============ ABOUT ============ */
@@ -2555,6 +2559,7 @@
       lb.classList.remove('is-zoom');
       lb.style.visibility = '';
       lb.style.opacity = '';
+      lb.style.transition = '';
       lb.style.background = '';
       lb.style.backdropFilter = '';
       lbImg.style.transition = '';
@@ -2608,20 +2613,22 @@
           const s = r0.width / r1.width;
           const dx = (r0.left + r0.width / 2) - (r1.left + r1.width / 2);
           const dy = (r0.top + r0.height / 2) - (r1.top + r1.height / 2);
+          lb.style.transition = 'none';
           lb.classList.remove('is-open');
           lb.setAttribute('aria-hidden', 'true');
           lb.style.visibility = 'visible';
           lb.style.opacity = '1';
           lb.style.background = 'rgba(9,18,22,0)';
           lb.style.backdropFilter = 'blur(0px)';
-          lbImg.style.transition = 'transform .64s cubic-bezier(.22,1,.36,1), opacity .52s ease, filter .52s ease';
+          lbImg.style.transition = 'transform .42s cubic-bezier(.22,1,.36,1), opacity .32s ease, filter .32s ease';
           lbImg.style.transformOrigin = '50% 50%';
           lbImg.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px,0) scale(' + s.toFixed(4) + ')';
           lbImg.style.opacity = '.18';
           lbImg.style.filter = 'brightness(.7) saturate(.7)';
           closeTimer = setTimeout(() => {
-            lb.style.visibility = '';
-            lb.style.opacity = '';
+            lb.style.visibility = 'hidden';
+            lb.style.opacity = '0';
+            // transition:none держим до следующего открытия, иначе фон на миг проявится снова
             lb.style.background = '';
             lb.style.backdropFilter = '';
             document.body.classList.remove('lb-open');
@@ -2631,7 +2638,7 @@
             lbImg.style.filter = '';
             fig.classList.remove('is-lb-source');
             if (fig) fig.focus({ preventScroll:true });
-          }, 620);
+          }, 420);
           return;
         }
       }
@@ -2779,28 +2786,23 @@
     });
   });
 
-  /* ===== SERVICES: auto-scroll strip (pauses on hover/drag, respects reduced motion) ===== */
+  /* ===== SERVICES: ручная перемотка по кругу (без автодвижения) ===== */
   (() => {
     const viewport = document.querySelector('[data-svc-viewport]');
     const track = document.querySelector('[data-svc-track]');
     if (!viewport || !track) return;
     const prevBtn = document.querySelector('[data-svc-prev]');
     const nextBtn = document.querySelector('[data-svc-next]');
-    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const fine = window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches;
     const originals = Array.from(track.children);
     if (!originals.length) return;
 
     let x = 0;
     let w = 1;
-    let paused = false;
     let dragging = false;
     let startX = 0;
     let startOffset = 0;
     let moved = false;
-    let raf = 0;
-    let last = 0;
-    let resumeT = 0;
 
     const getSetWidth = () => {
       let sum = 0;
@@ -2809,10 +2811,9 @@
     };
 
     const build = () => {
-      // keep only originals, then clone enough sets to cover viewport on both sides
       Array.from(track.children).forEach((node, i) => { if (i >= originals.length) node.remove(); });
       const base = getSetWidth();
-      const need = Math.ceil((viewport.clientWidth + base * 2) / base) + 2; // total sets
+      const need = Math.ceil((viewport.clientWidth + base * 2) / base) + 2;
       for (let s = 1; s < need; s++) {
         originals.forEach(c => {
           const clone = c.cloneNode(true);
@@ -2835,26 +2836,6 @@
     build();
     apply();
 
-    const step = (t) => {
-      raf = requestAnimationFrame(step);
-      if (!last) { last = t; return; }
-      const dt = Math.min(48, t - last);
-      last = t;
-      if (reduce || dragging || paused) return;
-      x = norm(x - 0.032 * dt);
-      apply();
-    };
-
-    const pause = () => { paused = true; clearTimeout(resumeT); };
-    const resume = () => { paused = false; last = 0; };
-    const pauseBriefly = (ms) => {
-      pause();
-      clearTimeout(resumeT);
-      resumeT = setTimeout(() => {
-        if (!dragging && !(fine && viewport.matches(':hover'))) resume();
-      }, ms || 1800);
-    };
-
     const cardStep = () => {
       const first = originals[0];
       return first ? first.getBoundingClientRect().width : Math.max(280, viewport.clientWidth * 0.8);
@@ -2862,24 +2843,13 @@
     const scrollByCards = (dir) => {
       const ratio = x / (w || 1);
       build();
-      x = norm(ratio * w);
-      const stepSize = cardStep();
-      x = norm(x + (dir * stepSize));
+      x = norm(ratio * w + dir * cardStep());
       apply();
-      pauseBriefly(2200);
     };
 
     if (prevBtn) prevBtn.addEventListener('click', () => scrollByCards(1));
     if (nextBtn) nextBtn.addEventListener('click', () => scrollByCards(-1));
 
-    if (fine) {
-      viewport.addEventListener('mouseenter', pause);
-      viewport.addEventListener('mouseleave', () => { if (!dragging) resume(); });
-      if (prevBtn) { prevBtn.addEventListener('mouseenter', pause); prevBtn.addEventListener('mouseleave', () => { if (!dragging && !(fine && viewport.matches(':hover'))) pauseBriefly(1200); }); }
-      if (nextBtn) { nextBtn.addEventListener('mouseenter', pause); nextBtn.addEventListener('mouseleave', () => { if (!dragging && !(fine && viewport.matches(':hover'))) pauseBriefly(1200); }); }
-    }
-
-    // keyboard when viewport focused
     viewport.tabIndex = 0;
     viewport.setAttribute('role', 'region');
     viewport.setAttribute('aria-label', viewport.getAttribute('aria-label') || 'Лента услуг');
@@ -2896,7 +2866,6 @@
       startOffset = x;
       viewport.classList.add('is-dragging');
       if (viewport.setPointerCapture) viewport.setPointerCapture(e.pointerId);
-      pause();
     });
     viewport.addEventListener('pointermove', (e) => {
       if (!dragging) return;
@@ -2909,11 +2878,10 @@
       if (!dragging) return;
       dragging = false;
       viewport.classList.remove('is-dragging');
-      if (moved) {
+      if (moved && fine) {
         viewport.__dragJustEnded = true;
         setTimeout(() => { viewport.__dragJustEnded = false; }, 0);
       }
-      if (!(fine && viewport.matches(':hover'))) pauseBriefly(1400);
     };
     viewport.addEventListener('pointerup', endDrag);
     viewport.addEventListener('pointercancel', endDrag);
@@ -2933,8 +2901,6 @@
       }, 80);
     }, { passive:true });
     window.addEventListener('load', () => { const ratio = x / (w || 1); build(); x = norm(ratio * w); apply(); }, { once:true });
-
-    if (!reduce) raf = requestAnimationFrame(step);
   })();
 
   $$('form').forEach(f => {
