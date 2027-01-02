@@ -266,15 +266,6 @@
   .hero__badge .micro{font-size:8px;color:rgba(255,255,255,.55)}
   .hero__badge b{font-family:var(--mono);font-size:9px;font-weight:400;letter-spacing:.16em}
 
-  .hero__works{
-    position:absolute;top:20px;left:20px;z-index:4;display:flex;align-items:baseline;gap:10px;
-    padding:10px 14px 9px;background:var(--paper);border:1px solid var(--line);color:var(--ink);
-    transform:translate3d(calc(var(--fdx) * 1.5),calc(var(--fdy) * 1.5),0);
-    transition:background .2s,border-color .2s,color .2s,transform .3s cubic-bezier(.16,1,.3,1);
-  }
-  .hero__works b{font-family:var(--display);font-size:clamp(24px,2.4vw,34px);font-weight:500;line-height:.75}
-  .hero__works span{font-family:var(--mono);font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;line-height:1.4}
-  .hero__works:hover{background:var(--accent);border-color:var(--accent);color:#fff}
   .hero__team{
     position:absolute;left:0;right:0;bottom:0;z-index:4;
     display:flex;align-items:center;gap:14px;min-width:0;
@@ -893,7 +884,6 @@
   .person:hover .person__num{color:var(--accent)}
 
 
-  .hero__works{transition:background .2s,border-color .2s,color .2s}
   .hero__team li{transition:transform .25s ease}
   .hero__team li:hover{transform:translateY(-2px)}
   .hero__team img{transition:filter .3s}
@@ -1040,9 +1030,6 @@
     .hero__rail{padding:12px 0}
     .hero__rail .micro{font-size:7.5px;letter-spacing:.14em}
     .hero__word{font-size:clamp(18px,5vw,24px)}
-    .hero__works{top:12px;left:12px;padding:8px 10px 7px;gap:8px}
-    .hero__works b{font-size:24px}
-    .hero__works span{font-size:7.5px}
     .hero__frame{top:8px;left:8px;right:8px;bottom:67px}
     .hero__team{padding:9px 12px;gap:10px}
     .hero__team ul{display:none}
@@ -1186,7 +1173,6 @@
       </div>
       <figure class="hero__shot">
         <img src="https://hellthawstar.github.io/winter-redesign/images/team-hero.jpg" alt="Команда тату-студии Winter в Омске" fetchpriority="high">
-        <a class="hero__works" href="#works"><b data-count="15">15</b><span>работ<br>в портфолио</span></a>
         <div class="hero__frame" aria-hidden="true"></div>
         <div class="hero__badge" aria-hidden="true"><span class="micro">3D view</span><b>СТУДИЯ / 47</b></div>
         <div class="hero__team">
@@ -1723,6 +1709,7 @@
             <li role="option" id="way-opt-2" data-value="Telegram" aria-selected="false"><span class="pick__n">02</span>Telegram<span class="pick__dot"></span></li>
             <li role="option" id="way-opt-3" data-value="WhatsApp" aria-selected="false"><span class="pick__n">03</span>WhatsApp<span class="pick__dot"></span></li>
             <li role="option" id="way-opt-4" data-value="ВКонтакте" aria-selected="false"><span class="pick__n">04</span>ВКонтакте<span class="pick__dot"></span></li>
+            <li role="option" id="way-opt-5" data-value="MAX" aria-selected="false"><span class="pick__n">05</span>MAX<span class="pick__dot"></span></li>
           </ul>
           <input type="hidden" name="way" value="Звонок">
         </div>
@@ -2276,8 +2263,6 @@
   });
 
   /* ---------- hero counter ---------- */
-  const countEl = $('.hero__works b[data-count]');
-  if (countEl) countEl.textContent = parseInt(countEl.getAttribute('data-count'), 10) || 0;
 
 
   const team = document.getElementById('team');
