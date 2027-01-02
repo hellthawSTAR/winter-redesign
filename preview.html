@@ -31,6 +31,7 @@
     --gutter:clamp(16px,4vw,56px);
   }
   *{box-sizing:border-box;margin:0;padding:0}
+  *{hyphens:none;-webkit-hyphens:none;-moz-hyphens:none;word-break:normal}
   html{overflow-x:clip}
   html.is-smooth{scroll-behavior:auto}
   body{
@@ -55,7 +56,7 @@
   }
   .micro--light{color:rgba(255,255,255,.55)}
   .display{font-family:var(--display);font-weight:500;text-transform:uppercase;line-height:.92;letter-spacing:.005em}
-  h1,h2,h3{font-family:var(--display);font-weight:500;text-transform:uppercase;line-height:.94;letter-spacing:.005em;overflow-wrap:break-word;hyphens:auto}
+  h1,h2,h3{font-family:var(--display);font-weight:500;text-transform:uppercase;line-height:.94;letter-spacing:.005em;overflow-wrap:normal;word-break:normal;hyphens:none;-webkit-hyphens:none}
   h1{font-size:clamp(46px,8.6vw,132px)}
   h2{font-size:clamp(34px,5.6vw,86px)}
   h3{font-size:clamp(20px,2vw,28px);line-height:1}
@@ -67,6 +68,7 @@
     filter:drop-shadow(0 0 10px rgba(217,104,58,.18));
     overflow-wrap:normal;
     hyphens:none;
+    -webkit-hyphens:none;
   }
   .hero .outline{white-space:nowrap}
   /* неон: каждый цикл подсвечивает новую подряд идущую группу букв */
@@ -178,7 +180,8 @@
   .nav{display:flex;gap:26px;margin-left:auto}
   .nav a{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mid);transition:.2s}
   .nav a:hover{color:var(--ink)}
-  .header__tel{font-family:var(--mono);font-size:11px;letter-spacing:.06em;white-space:nowrap}
+  a[href^="tel:"]{white-space:nowrap}
+  .header__tel{;font-size:11px;letter-spacing:.06em;white-space:nowrap}
   .header__tel:hover{color:var(--accent)}
   .header__cta{height:auto;padding:11px 18px;font-size:10.5px}
   .burger{display:none;width:44px;height:44px;border:0;background:transparent;position:relative;cursor:pointer;z-index:100}
@@ -425,7 +428,7 @@
   .shead h2{max-width:16ch}
   /* заголовок «Сначала разговор. Потом машинка.» — всегда одной строкой */
   .about .shead__main{display:block}
-  .about .shead__main h2{max-width:none;white-space:nowrap;font-size:clamp(15px,4.3vw,62px)}
+  .about .shead__main h2{max-width:none;white-space:nowrap;font-size:clamp(15px,4.3vw,62px);overflow-wrap:normal;word-break:normal;hyphens:none}
   .about .shead__main p{margin-top:12px}
   .shead p{max-width:38ch;font-size:14px;margin-bottom:6px}
 
@@ -527,15 +530,15 @@
   .cert__tag{position:absolute;left:0;bottom:clamp(16px,2.2vw,28px);background:var(--ink);color:var(--paper);padding:10px 14px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
   .cert__copy{padding-bottom:10px}
   .shead__main,.contacts__right,.booking,.cert__rows{min-width:0}
-  .cert__title{font-size:clamp(42px,6.2vw,96px);line-height:.88;letter-spacing:-.03em;margin:12px 0 22px;max-width:760px;overflow-wrap:break-word}
-  .cert__title .outline{white-space:normal}
+  .cert__title{font-size:clamp(25px,4.3vw,57px);line-height:.9;letter-spacing:-.03em;margin:12px 0 22px;max-width:760px;white-space:nowrap;overflow-wrap:normal;word-break:normal;hyphens:none}
+  .cert__title .outline{white-space:nowrap}
   .cert__lead{max-width:560px;font-size:16px;line-height:1.75;color:var(--mid);margin:0 0 28px}
   .cert__rows{border-top:1px solid var(--line);margin:0 0 30px}
   .cert__row{display:grid;grid-template-columns:140px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
   .cert__k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mid);padding-top:3px}
   .cert__v{font-size:15px;line-height:1.6;color:var(--ink)}
   @media(max-width:980px){.cert__grid{grid-template-columns:1fr;gap:24px;align-items:start}.cert__copy{padding-bottom:0}}
-  @media(max-width:640px){.cert__row{grid-template-columns:1fr;gap:6px}.cert__title{font-size:clamp(38px,11vw,64px)}}
+  @media(max-width:640px){.cert__row{grid-template-columns:1fr;gap:6px}.cert__title{font-size:clamp(25px,6.2vw,42px)}}
   .works__grid{
     display:grid;
     grid-template-columns:repeat(12,minmax(0,1fr));
@@ -604,15 +607,15 @@
   .cert__tag{position:absolute;left:0;bottom:clamp(16px,2.2vw,28px);background:var(--ink);color:var(--paper);padding:10px 14px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
   .cert__copy{padding-bottom:10px}
   .shead__main,.contacts__right,.booking,.cert__rows{min-width:0}
-  .cert__title{font-size:clamp(42px,6.2vw,96px);line-height:.88;letter-spacing:-.03em;margin:12px 0 22px;max-width:760px;overflow-wrap:break-word}
-  .cert__title .outline{white-space:normal}
+  .cert__title{font-size:clamp(25px,4.3vw,57px);line-height:.9;letter-spacing:-.03em;margin:12px 0 22px;max-width:760px;white-space:nowrap;overflow-wrap:normal;word-break:normal;hyphens:none}
+  .cert__title .outline{white-space:nowrap}
   .cert__lead{max-width:560px;font-size:16px;line-height:1.75;color:var(--mid);margin:0 0 28px}
   .cert__rows{border-top:1px solid var(--line);margin:0 0 30px}
   .cert__row{display:grid;grid-template-columns:140px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
   .cert__k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mid);padding-top:3px}
   .cert__v{font-size:15px;line-height:1.6;color:var(--ink)}
   @media(max-width:980px){.cert__grid{grid-template-columns:1fr;gap:24px;align-items:start}.cert__copy{padding-bottom:0}}
-  @media(max-width:640px){.cert__row{grid-template-columns:1fr;gap:6px}.cert__title{font-size:clamp(38px,11vw,64px)}}
+  @media(max-width:640px){.cert__row{grid-template-columns:1fr;gap:6px}.cert__title{font-size:clamp(25px,6.2vw,42px)}}
   .works__grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
     .work{grid-column:span 2;aspect-ratio:4/5}
     .work--feature{grid-column:span 3;aspect-ratio:4/5}
@@ -635,15 +638,15 @@
   .cert__tag{position:absolute;left:0;bottom:clamp(16px,2.2vw,28px);background:var(--ink);color:var(--paper);padding:10px 14px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
   .cert__copy{padding-bottom:10px}
   .shead__main,.contacts__right,.booking,.cert__rows{min-width:0}
-  .cert__title{font-size:clamp(42px,6.2vw,96px);line-height:.88;letter-spacing:-.03em;margin:12px 0 22px;max-width:760px;overflow-wrap:break-word}
-  .cert__title .outline{white-space:normal}
+  .cert__title{font-size:clamp(25px,4.3vw,57px);line-height:.9;letter-spacing:-.03em;margin:12px 0 22px;max-width:760px;white-space:nowrap;overflow-wrap:normal;word-break:normal;hyphens:none}
+  .cert__title .outline{white-space:nowrap}
   .cert__lead{max-width:560px;font-size:16px;line-height:1.75;color:var(--mid);margin:0 0 28px}
   .cert__rows{border-top:1px solid var(--line);margin:0 0 30px}
   .cert__row{display:grid;grid-template-columns:140px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
   .cert__k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mid);padding-top:3px}
   .cert__v{font-size:15px;line-height:1.6;color:var(--ink)}
   @media(max-width:980px){.cert__grid{grid-template-columns:1fr;gap:24px;align-items:start}.cert__copy{padding-bottom:0}}
-  @media(max-width:640px){.cert__row{grid-template-columns:1fr;gap:6px}.cert__title{font-size:clamp(38px,11vw,64px)}}
+  @media(max-width:640px){.cert__row{grid-template-columns:1fr;gap:6px}.cert__title{font-size:clamp(25px,6.2vw,42px)}}
   .works__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
     .work,.work--tall,.work--feature{grid-column:span 1;aspect-ratio:4/5}
     .work--wide{grid-column:span 2;aspect-ratio:4/3.6}
@@ -1452,7 +1455,7 @@
     </div>
     <div class="cert__copy">
       <div class="shead__num">02+ / Сертификат</div>
-      <h2 class="cert__title">Подарок,<br><span class="outline">который не забудут</span></h2>
+      <h2 class="cert__title">Подарок, <br><span class="outline">который не забудут</span></h2>
       <p class="cert__lead">Сертификат Winter на татуировку, пирсинг или обучение. Оформим в крафтовом конверте — можно забрать в студии или договориться об удобном варианте.</p>
       <div class="cert__rows">
         <div class="cert__row"><span class="cert__k">Номинал</span><span class="cert__v">Любая сумма или услуга</span></div>

@@ -48,7 +48,8 @@ $out += ($icons -join "`r`n")
 $out += ''
 # оставляем стили Tilda живыми: reset и базовые правила действуют только внутри блока
 $scoped = $style
-$scoped = $scoped.Replace('*{box-sizing:border-box;margin:0;padding:0}', '.tilda-bleed,.tilda-bleed *{box-sizing:border-box;margin:0;padding:0}')
+$scoped = $scoped.Replace('*{box-sizing:border-box;margin:0;padding:0}', '.tilda-bleed,.tilda-bleed *{box-sizing:border-box;margin:0;padding:0}')
+$scoped = $scoped.Replace('*{hyphens:none;-webkit-hyphens:none;-moz-hyphens:none;word-break:normal}', '.tilda-bleed,.tilda-bleed *{hyphens:none;-webkit-hyphens:none;-moz-hyphens:none;word-break:normal}')
 $scoped = $scoped.Replace('img{display:block;max-width:100%}', '.tilda-bleed img{display:block;max-width:100%}')
 $scoped = $scoped.Replace('a{color:inherit;text-decoration:none}', '.tilda-bleed a{color:inherit;text-decoration:none}')
 # Не трогаем глобальные html/body страницы Tilda — стили живут внутри блока.
@@ -62,7 +63,8 @@ $scoped = [regex]::Replace($scoped, '(?m)^  h3\{', '  .tilda-bleed h3{')
 # Глобальные утечки, опасные для Tilda-страницы: сужаем до блока.
 $scoped = $scoped.Replace(':root{', '.tilda-bleed{')
 $scoped = $scoped.Replace('html.is-smooth{scroll-behavior:auto}', '.tilda-bleed.is-smooth{scroll-behavior:auto}')
-$scoped = [regex]::Replace($scoped, '(?m)^  a\{', '  .tilda-bleed a{')
+$scoped = [regex]::Replace($scoped, '(?m)^  a\{', '  .tilda-bleed a{')
+$scoped = $scoped.Replace('  a[href^="tel:"]{', '  .tilda-bleed a[href^="tel:"]{')
 $scoped = [regex]::Replace($scoped, '(?m)^  a:active\{', '  .tilda-bleed a:active{')
 $scoped = $scoped.Replace('*,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}', '.tilda-bleed,.tilda-bleed *,.tilda-bleed *::before,.tilda-bleed *::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}')
 # Состояния меню/лайтбокса висят на body, но целевые элементы гарантированно внутри нашего блока.
